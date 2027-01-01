@@ -161,6 +161,53 @@ def main():
                     print("  dropped gloss not in text (%s): %s" % (st["id"], g["w"]))
             gl = keep
 
+    # ---------- books from the ingested Gutenberg texts ----------
+    # content-books.json holds the authored side only: per chapter, the Arabic
+    # summary, the questions and the glossary. The text itself comes from
+    # source/books/<bookId>.json, so a book appears only when its chapters are written.
+    BOOKS = os.path.join(HERE, "content-books.json")
+    if os.path.exists(BOOKS):
+        for b in json.load(open(BOOKS, encoding="utf-8"))["books"]:
+            src = os.path.join(HERE, "source", "books", b["bookId"] + ".json")
+            if not os.path.exists(src):
+                print("  !! missing source book", b["bookId"]); continue
+            raw = json.load(open(src, encoding="utf-8"))
+            byn = {c["n"]: c for c in raw["chapters"]}
+            secs = []
+            for ch in b["chapters"]:
+                src_ch = byn.get(ch["n"])
+                if not src_ch:
+                    print("  !! %s: no chapter %s in the source" % (b["id"], ch["n"])); continue
+                gl = [g for g in ch.get("glossary", [])
+                      if re.search(r"(?<![\w-])" + re.escape(g["w"]) + r"(?:s|es|ed|d|ing)?(?![\w-])",
+                                   " ".join(src_ch["paras"]), re.I)]
+                used, html = set(), []
+                pats = [(i, re.compile(r"(?<![\w-])(" + re.escape(g["w"]) + r"(?:s|es|ed|d|ing)?)(?![\w-])", re.I))
+                        for i, g in enumerate(gl)]
+                for para in src_ch["paras"]:
+                    out = esc(para)
+                    hits = 0
+                    for i, rx in pats:
+                        if hits >= 2 or i in used:
+                            continue
+                        m = rx.search(out)
+                        if not m:
+                            continue
+                        out = out[:m.start()] + '<b class="gl" data-w="%s">%s</b>' % (esc_attr(gl[i]["w"]), m.group(1)) + out[m.end():]
+                        used.add(i); hits += 1
+                    html.append(out)
+                secs.append({"n": len(secs) + 1, "titleEn": src_ch["title"], "titleAr": ch.get("titleAr") or src_ch["title"],
+                             "summaryAr": ch["summaryAr"], "words": src_ch["words"],
+                             "minutes": max(2, round(src_ch["words"] / 130)), "paras": html,
+                             "questions": ch["questions"]})
+            if not secs:
+                print("  !! %s has no usable chapters" % b["id"]); continue
+            stories.append({"id": b["id"], "titleEn": b["titleEn"], "titleAr": b["titleAr"],
+                            "level": b["level"], "authorAr": b.get("authorAr", raw.get("author", "")),
+                            "words": sum(x["words"] for x in secs), "sections": secs,
+                            "glossary": [g for ch in b["chapters"] for g in ch.get("glossary", [])]})
+            print("  book %-24s %2d sections %6d words" % (b["id"], len(secs), sum(x["words"] for x in secs)))
+
     deck, seen = [], set()
     for st in stories:
         for g in st["glossary"]:

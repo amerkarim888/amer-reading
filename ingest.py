@@ -60,6 +60,11 @@ def split_chapters(text):
     bare = re.compile(r"^\s*([IVXLCDM]{1,6}|\d{1,2})\.?\s*$")
     marks = [(i, l.strip()) for i, l in enumerate(lines) if pat.match(l) and len(l.strip()) < 60]
     if len(marks) < 3:
+        # collections: "I. A SCANDAL IN BOHEMIA" / "XII. THE FINAL PROBLEM"
+        story = re.compile(r"^\s*([IVXLCDM]{1,6})\.\s+(.{3,70})$")
+        marks = [(i, l.strip()) for i, l in enumerate(lines)
+                 if story.match(l) and sum(1 for w in l.split()[1:] if w[:1].isupper()) >= 1]
+    if len(marks) < 3:
         marks = [(i, "Chapter " + l.strip().rstrip(".")) for i, l in enumerate(lines)
                  if bare.match(l) and len(l.strip()) < 8]
     chapters = []
@@ -67,7 +72,7 @@ def split_chapters(text):
         for k, (i, title) in enumerate(marks):
             j = marks[k + 1][0] if k + 1 < len(marks) else len(lines)
             body = "\n".join(lines[i + 1:j])
-            chapters.append({"title": title.title(), "text": body})
+            chapters.append({"title": re.sub(r"\s+", " ", title).title(), "text": body})
     else:
         chapters = [{"title": "Full text", "text": text}]
     out = []

@@ -70,3 +70,24 @@ checking him:
   remembered, and a progress bar inside the article that fills as he reads.
 - A per-question review on every result screen, so a wrong answer shows the right one.
 - Day mode: a warmer cream palette next to the dark one, toggled from the header.
+
+## Adding a book from the ingested texts
+
+`ingest.py <gutenberg-id>` writes `source/books/<id>.json` with the book split into
+reading sections of about 1,200 words. A book only appears on the site once its
+chapters are written in `content-books.json`:
+
+    {"books": [
+      {"id": "scandal-bohemia", "bookId": "1661", "level": "B2",
+       "titleEn": "A Scandal in Bohemia", "titleAr": "فضيحة في بوهيميا",
+       "authorAr": "آرثر كونان دويل",
+       "chapters": [
+         {"n": 1, "titleAr": "...", "summaryAr": "...",
+          "questions": [{"q": "...", "options": ["","","",""], "correct": 1, "why": "..."}],
+          "glossary": [{"w": "word", "ar": "...", "en": "..."}]}
+       ]}
+    ]}
+
+`build.py` takes the text from the ingested file and the Arabic from this one, marks
+the glossary words in the text, and prints any glossary entry whose word is not in
+that chapter, so a wrong word shows up before anything is published.
