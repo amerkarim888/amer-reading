@@ -214,7 +214,7 @@
     el("topbar").innerHTML =
       '<div class="topbar__in">' +
         '<a class="brand" href="#/">' +
-          '<span class="brand__mark">A</span>' +
+          '<img class="brand__mark brand__mark--img" src="assets/amer-portrait.webp" alt="' + esc(NAME) + '" width="38" height="38">' +
           '<span class="brand__txt"><span class="brand__name">AMER Language Academy</span>' +
           '<span class="brand__sub">قراءة ومفردات ونطق</span></span>' +
         "</a>" +
@@ -237,6 +237,9 @@
       esc(D.story.authorAr) + " · " + D.story.level + "</div>";
 
     el("foot").innerHTML =
+      '<a class="own" href="https://eng-amer-karim.pages.dev">' +
+        '<img src="assets/amer-portrait.webp" alt="' + esc(NAME) + '" width="30" height="30">' +
+        "<b>عامر كريم</b><span>الموقع الرئيسي</span></a>" +
       '<span>AMER Language Academy — منصة عامر كريم أحمد للإنجليزي بالعربي.</span>' +
       '<a href="#/about">عن الموقع والمصادر</a>' +
       '<span>النص الأصلي: ' + esc(D.story.source) + " (ملكية عامة)</span>";
