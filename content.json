@@ -1,0 +1,1176 @@
+{
+  "story": {
+    "id": "abbey-grange",
+    "title": "The Adventure of the Abbey Grange",
+    "titleAr": "مغامرة بيت آبي جرانج",
+    "author": "Sir Arthur Conan Doyle",
+    "authorAr": "آرثر كونان دويل",
+    "collection": "The Return of Sherlock Holmes",
+    "year": 1905,
+    "level": "B1",
+    "source": "Project Gutenberg, eBook #108"
+  },
+  "sections": [
+    {
+      "n": 1,
+      "from": 0,
+      "to": 13,
+      "titleEn": "The Call Before Dawn",
+      "titleAr": "النداء قبل الفجر",
+      "summaryAr": "في ليلة شتاء قارسة من عام 1897، يوقظ شيرلوك هولمز صديقه واطسون ليأخذه معه في القطار إلى كِنت. المفتش ستانلي هوبكنز أرسل خطاباً مستعجلاً: رجل ثري قُتل في بيته، والشرطة تنتظر هولمز. ومن الخطاب وحده، ومن مواعيد القطارات، يستنتج هولمز أن الجريمة وقعت قبل الثالثة والنصف فجراً بوقت طويل.",
+      "questions": [
+        {
+          "q": "What wakes Dr Watson at the beginning of the story?",
+          "options": [
+            "A telegram from Scotland Yard",
+            "Holmes tugging at his shoulder",
+            "A loud knock at the front door",
+            "The sound of a cab in the street"
+          ],
+          "correct": 1,
+          "why": "هولمز هو اللي صحّى واتسون بشدّ كتفه، والشمع في يده كشف إن فيه حاجة طارئة."
+        },
+        {
+          "q": "Who wrote the letter that brought Holmes into the case?",
+          "options": [
+            "Lady Brackenstall",
+            "Inspector Stanley Hopkins",
+            "Sir Eustace Brackenstall",
+            "Theresa Wright"
+          ],
+          "correct": 1,
+          "why": "الخطاب من المفتش ستانلي هوبكنز، مكتوب الساعة 3:30 فجراً من بيت آبي جرانج."
+        },
+        {
+          "q": "Where did the crime happen?",
+          "options": [
+            "Baker Street, London",
+            "Abbey Grange, Marsham, Kent",
+            "Chiselhurst Station",
+            "Adelaide, Australia"
+          ],
+          "correct": 1,
+          "why": "العنوان في أول الخطاب: Abbey Grange, Marsham, Kent."
+        },
+        {
+          "q": "What in Hopkins's letter tells Holmes that the inspector is agitated?",
+          "options": [
+            "The paper is torn",
+            "The handwriting",
+            "The many spelling mistakes",
+            "The letter is unusually long"
+          ],
+          "correct": 1,
+          "why": "هولمز قال إن خط هوبكنز بيبيّن اضطراب شديد، وهو مش راجل انفعالي عادةً."
+        },
+        {
+          "q": "How does Holmes work out that the crime happened long before 3:30 a.m.?",
+          "options": [
+            "The body was already cold",
+            "By the trains and by reckoning the time",
+            "Because Lady Brackenstall told him",
+            "The neighbours heard the bell ring"
+          ],
+          "correct": 1,
+          "why": "الشرطة المحلية، ثم سكوتلاند يارد، ثم هوبكنز، ثم خطاب لهولمز: كل ده وقت كبير، فالجريمة أقدم من 3:30 بكتير."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "from": 14,
+      "to": 27,
+      "titleEn": "Abbey Grange",
+      "titleAr": "بيت آبي جرانج",
+      "summaryAr": "يوصل هولمز وواطسون البيت الكبير، ويستقبلهما هوبكنز مقتنعاً تماماً بأن عصابة راندال — الأب وابناه — هي اللي قتلت السير يوستاس براكلنستول. وفي غرفة الاستقبال يقابلان الليدي ماري: امرأة جميلة، منهكة، فوق عينها ورم بنفسجي، وعلى ذراعها علامتان حمراوان تحاول تخبئتهما. ملاحظات هولمز الصغيرة تبدأ من هنا.",
+      "questions": [
+        {
+          "q": "Who does Inspector Hopkins believe committed the murder?",
+          "options": [
+            "Three unknown men",
+            "The Randall gang: a father and his two sons",
+            "The servants of the house",
+            "Captain Crocker"
+          ],
+          "correct": 1,
+          "why": "هوبكنز كان شبه متأكد إنهم عصابة راندال، وكان بيدوّر على الأب وابنينه."
+        },
+        {
+          "q": "How was Sir Eustace Brackenstall killed?",
+          "options": [
+            "He was shot",
+            "He was stabbed",
+            "His head was knocked in with his own poker",
+            "He was poisoned"
+          ],
+          "correct": 2,
+          "why": "هوبكنز قال بالحرف: رأسه مهشّم بالـ poker بتاعه."
+        },
+        {
+          "q": "Besides the swelling over her eye, what injury does Holmes notice on Lady Brackenstall?",
+          "options": [
+            "A cut on her hand",
+            "Two vivid red marks on her arm",
+            "A bandaged ankle",
+            "A bruise on her neck"
+          ],
+          "correct": 1,
+          "why": "علامتين حمراوين واضحتين على ذراعها، وحاولت تغطيهم بسرعة — وتعرّفنا بعدين إنهم من دبوس طُرحة."
+        },
+        {
+          "q": "Who is Theresa?",
+          "options": [
+            "Lady Brackenstall's sister",
+            "Lady Brackenstall's maid, who has been with her since she was a baby",
+            "The cook at Abbey Grange",
+            "A neighbour who came to help"
+          ],
+          "correct": 1,
+          "why": "تيريزا هي الخدامة/المربية الأسترالية اللي ربتها من وهي طفلة وجت معاها من أستراليا."
+        },
+        {
+          "q": "What does the lady's manner tell Holmes about her?",
+          "options": [
+            "She is too ill to speak",
+            "Her wits and courage have not been shaken",
+            "She has been drinking",
+            "She does not understand English"
+          ],
+          "correct": 1,
+          "why": "رغم إنها مرمية على الكنبة ومنهكة، نظرتها كانت سريعة وواعية: عقلها وشجاعتها زي ما هما."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "from": 28,
+      "to": 36,
+      "titleEn": "The Lady's Story",
+      "titleAr": "حكاية الليدي",
+      "summaryAr": "تحكي الليدي ماري: جوازها بقاله سنة تقريباً، وجوزها راجل عنيف بيشرب. في الليلة دي نزلت بعد الحادية عشرة تتأكد إن كل حاجة مقفولة، ولقت الشباك الفرنساوي مفتوح، وقابلت راجل عريض الكتفين، ووراه اتنين تانيين. خنقها وضربها على عينها فوقعت مغمى عليها، ولما فاقت كانت مربوطة بحبل الجرس في الكرسي، والراجل التالت بيقتل جوزها. سمعتهم بيقولوا إنهم لازم يمشوا، وخدوا شوية فضة ومشوا.",
+      "questions": [
+        {
+          "q": "How long had Lady Brackenstall been married?",
+          "options": [
+            "About a month",
+            "About a year",
+            "Five years",
+            "Eighteen years"
+          ],
+          "correct": 1,
+          "why": "قالت إنها متجوزة سنة تقريباً، وإن السير يوستاس اتغيّر بعد الجواز."
+        },
+        {
+          "q": "According to her story, what did the three men do to her?",
+          "options": [
+            "They locked her in her bedroom",
+            "They tied her to an oaken chair with the bell-rope",
+            "They took her with them as a hostage",
+            "They left her on the lawn"
+          ],
+          "correct": 1,
+          "why": "قالت إنهم قطعوا حبل الجرس وربطوها بيه في الكرسي عند راس الترابيزة."
+        },
+        {
+          "q": "Where did she first see the men?",
+          "options": [
+            "In the dining-room",
+            "In the moonlight by the lodge gate",
+            "On the stairs",
+            "Outside her bedroom window"
+          ],
+          "correct": 1,
+          "why": "شافت تلاتة في ضوء القمر عند بوابة البيت (lodge gate)، وما فكرتش فيهم وقتها."
+        },
+        {
+          "q": "Why did nobody in the house hear the bell?",
+          "options": [
+            "The bell was broken",
+            "The servants sleep in the modern wing, far from the kitchen",
+            "The rope was cut before it rang",
+            "The bell was never pulled"
+          ],
+          "correct": 1,
+          "why": "الخدم بيناموا في الجناح الجديد، والمطبخ في آخر البيت — فمفيش حد يسمع."
+        },
+        {
+          "q": "What did she say the men took?",
+          "options": [
+            "Jewellery from her room",
+            "Money from a safe",
+            "Very little: a few articles of plate",
+            "The silver and the wine"
+          ],
+          "correct": 2,
+          "why": "حسب هوبكنز، اللي اتسرق حاجة بسيطة: نص دستة قطع فضة من البوفيه."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "from": 37,
+      "to": 61,
+      "titleEn": "The Dining Room",
+      "titleAr": "غرفة الطعام",
+      "summaryAr": "يدخل هولمز غرفة الطعام: سقف بلوط منقوش، شباك فرنساوي كبير، ومدفأة ضخمة. على السجادة جثة السير يوستاس. يلاحظ هولمز حبل الجرس: مقطوع على بعد ثلاث بوصات من أعلاه، طرفه الأسفل مفتول صناعياً، وطرفه التاني مقطوع نضيف. على الكرسي البلوطي علامة دم. وعلى البوفيه تلات كاسات نبيذ، واحدة فيهم فيها رواسب (beeswing)، والفلين اتفتح بمسمار جيب مش بالبريمة اللي في الدرج.",
+      "questions": [
+        {
+          "q": "What is strange about the bell-rope?",
+          "options": [
+            "It was never pulled",
+            "It broke three inches from the top instead of at the wire",
+            "It was made of silk",
+            "It was cut in three pieces"
+          ],
+          "correct": 1,
+          "why": "حبل الجرس naturally بيتقطع عند نقطة تثبيته في السلك، لكن ده اتقطع على بعد 3 بوصات من فوق."
+        },
+        {
+          "q": "What opened the wine bottle?",
+          "options": [
+            "The long corkscrew from the drawer",
+            "A small pocket screw, probably in a knife",
+            "A nail",
+            "The poker"
+          ],
+          "correct": 1,
+          "why": "الفلين اتدخل فيه مسمار قصير تلات مرات، يعني اتفتح بسكين متعدد الأدوات — مش بالبريمة الطويلة اللي في الدرج."
+        },
+        {
+          "q": "How many of the three glasses contained beeswing?",
+          "options": [
+            "All three",
+            "Two",
+            "Only one",
+            "None of them"
+          ],
+          "correct": 2,
+          "why": "كاسة واحدة بس فيها رواسب. ودي كانت البداية لكل استنتاج هولمز بعدين."
+        },
+        {
+          "q": "Where did Holmes find a mark of blood?",
+          "options": [
+            "On the window curtain",
+            "On the seat of the oaken chair",
+            "On the poker",
+            "On the sideboard"
+          ],
+          "correct": 1,
+          "why": "على قعدة الكرسي البلوطي، وده اللي كذّب حكاية إنها كانت مربوطة وقت القتل."
+        },
+        {
+          "q": "What did the burglars take, according to Hopkins?",
+          "options": [
+            "Half a dozen articles of plate",
+            "All the silver in the house",
+            "A painting and some money",
+            "Nothing at all"
+          ],
+          "correct": 0,
+          "why": "نص دستة قطع فضة بس. هوبكنز فسّرها إنهم اتخضوا من القتل، لكن هولمز شافها حاجة تانية خالص."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "from": 62,
+      "to": 86,
+      "titleEn": "Three Glasses",
+      "titleAr": "تلات كاسات",
+      "summaryAr": "على رصيف المحطة، يفتح هولمز كل شكوكه لواطسون: الكاسات التلاتة هي المفتاح. الرواسب في كاسة واحدة بس معناها إن اتنين شربوا، وسكّبوا الباقي في كاسة تالتة عشان يوحّيوا إن تلاتة كانوا هنا. ومعنى ده إن الليدي وتيريزا كدبوا. وقبل ما يبدأ من الأول، لازم يفكر في حاجة تانية: مين الراجل اللي كان ممكن يوصل لحبل الجرس ده؟",
+      "questions": [
+        {
+          "q": "What does Holmes conclude from the wine glasses?",
+          "options": [
+            "The men drank a lot",
+            "Only two men drank, and the dregs were poured into a third glass",
+            "The glasses belonged to the house",
+            "Someone poisoned the wine"
+          ],
+          "correct": 1,
+          "why": "الرواسب كلها في كاسة واحدة = اتنين شربوا، وبعدين سكبوا الباقي في كاسة تالتة عشان يخدعوا التحقيق."
+        },
+        {
+          "q": "Why does Holmes think the lady and her maid lied?",
+          "options": [
+            "Because the door was locked",
+            "Because the physical details fit two men, not three",
+            "Because a neighbour saw them",
+            "Because the plate was not missing"
+          ],
+          "correct": 1,
+          "why": "التفاصيل المادية (الكاسات، الحبل، الدم) بتحكي قصة تانية غير اللي قالوها."
+        },
+        {
+          "q": "What does the cut end of the rope show?",
+          "options": [
+            "The rope was old",
+            "One end was frayed on purpose, the other cut clean",
+            "The rope was burnt",
+            "Two different ropes were used"
+          ],
+          "correct": 1,
+          "why": "الطرف اللي نقدر نشوفه مفتول بالسكين عمداً، والطرف التاني (اللي فوق) مقطوع نضيف — يعني اللي عمله كان متعمد ومحترف."
+        },
+        {
+          "q": "What does the mark in the dust on the bracket tell Holmes?",
+          "options": [
+            "The room was cleaned recently",
+            "The man who cut the rope was at least three inches taller than Holmes",
+            "A woman climbed up",
+            "The bracket was broken"
+          ],
+          "correct": 1,
+          "why": "هولمز طلع بنفسه على الرف ومقدرش يوصل، فاستنتج إن الراجل أطول منه بحوالي 3 بوصات على الأقل."
+        },
+        {
+          "q": "What does the blood on the chair prove?",
+          "options": [
+            "She was wounded there",
+            "She was put in the chair after her husband died",
+            "The murderer sat down",
+            "The blood came from the dog"
+          ],
+          "correct": 1,
+          "why": "لو كانت قاعدة وقت القتل، كان الدم هيبان على فستانها بالشكل ده. الدم على الكرسي معناه إنها اتحطت عليه بعد ما جوزها مات."
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "from": 87,
+      "to": 114,
+      "titleEn": "The Rope and the Blood",
+      "titleAr": "الحبل والدم",
+      "summaryAr": "يرجع هولمز للبيت ويقفل غرفة الطعام على نفسه ساعتين، ويطلع على المدفأة ويتأكد من الحبل. بعدها يقابل تيريزا، فتعترف إن السير يوستاس رماها بقارورة، وإنه كان بيعذّب مراته، وإن العلامات اللي في ذراعها من دبوس طُرحة. بعدها يواجه الليدي بهدوء: «قولي الحقيقة». فترفض. يخرج هولمز ويقول لواطسون: «لازم نعمل حاجة لهوبكنز»، ويبدأ يدوّر في مكان تاني خالص — مكتب شركة ملاحة.",
+      "questions": [
+        {
+          "q": "What did Theresa admit about Sir Eustace?",
+          "options": [
+            "He was generous with the servants",
+            "He threw a decanter at her and ill-treated her mistress",
+            "He had been ill for months",
+            "He wanted a divorce"
+          ],
+          "correct": 1,
+          "why": "قالت إنه رماها بقارورة لما دافع عن سمعت الليدي، وإنه كان دايماً بيسيء معاملة مراته."
+        },
+        {
+          "q": "What were the marks on Lady Brackenstall's arm, according to Theresa?",
+          "options": [
+            "Burns from a fire",
+            "Marks from a stab with a hatpin",
+            "Scratches from a dog",
+            "Bruises from a fall"
+          ],
+          "correct": 1,
+          "why": "تيريزا قالت إنها من دبوس طُرحة (hatpin)، والليدي كانت بتخبيها من الكسوف."
+        },
+        {
+          "q": "How did Lady Brackenstall answer Holmes when he asked for the truth?",
+          "options": [
+            "She told him everything",
+            "She refused and said she had told him all she knew",
+            "She fainted",
+            "She called the police"
+          ],
+          "correct": 1,
+          "why": "هولمز حاول بلطف، وهي رفضت وقالت: «قلتلك كل اللي أعرفه»."
+        },
+        {
+          "q": "Where did Holmes go after leaving Abbey Grange?",
+          "options": [
+            "To Scotland Yard first",
+            "To the office of the Adelaide-Southampton shipping company",
+            "To his brother Mycroft",
+            "To the theatre"
+          ],
+          "correct": 1,
+          "why": "راح مكتب شركة الملاحة عشان يشوف سجلات الرحلة، وبعدين سكوتلاند يارد ومكتب التلغراف."
+        },
+        {
+          "q": "What did the shipping records show?",
+          "options": [
+            "Sir Eustace had travelled to Australia",
+            "Miss Fraser of Adelaide travelled with her maid on the Rock of Gibraltar in 1895",
+            "The Randall gang had booked a passage",
+            "The ship had sunk"
+          ],
+          "correct": 1,
+          "why": "في يونيو 1895، الآنسة فريزر من أديلايد ركبت السفينة Rock of Gibraltar مع خدامتها — وكان الضابط الأول وقتها السيد جاك كروكر."
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "from": 115,
+      "to": 152,
+      "titleEn": "The Shipping Records",
+      "titleAr": "السجلات والبرقية",
+      "summaryAr": "يعرف هولمز إن جاك كروكر، الضابط الأول اللي بقى قبطان السفينة الجديدة Bass Rock، هو الراجل اللي بيدوّر عليه. يبعت له برقية، ويرجع البيت يستنى. ولما يجي هوبكنز، هولمز ما يقولوش حاجة — لأن اللي يعرفه غير رسمي، والشرطي ملزم يقول كل حاجة. بعد العشا، الساعة بتقول إن فيه حد طالع السلم: كروكر وصل.",
+      "questions": [
+        {
+          "q": "Why does Holmes keep his conclusions from Inspector Hopkins?",
+          "options": [
+            "He does not trust him",
+            "What he knows is unofficial, and Hopkins must disclose everything",
+            "He wants the reward",
+            "He is not sure yet"
+          ],
+          "correct": 1,
+          "why": "هولمز قال: أنا عندي حق الحكم الشخصي، لكن هوبكنز ملزم يقول كل حاجة وإلا يبقى خاين لشغله."
+        },
+        {
+          "q": "Who is Captain Jack Crocker?",
+          "options": [
+            "A policeman from Scotland Yard",
+            "The former first officer of the Rock of Gibraltar, now captain of the Bass Rock",
+            "Lady Brackenstall's brother",
+            "A friend of Sir Eustace"
+          ],
+          "correct": 1,
+          "why": "كروكر كان الضابط الأول على السفينة اللي سافرت عليها ماري، واترقّى وبقى قبطان السفينة الجديدة."
+        },
+        {
+          "q": "How does Holmes bring Crocker to Baker Street?",
+          "options": [
+            "He arrests him",
+            "He sends him a telegram",
+            "He asks Hopkins to fetch him",
+            "He meets him at the docks"
+          ],
+          "correct": 1,
+          "why": "هولمز بعت برقية من مكتب التلغراف في شارينج كروس، وكروكر جه في الساعة اللي اتحددت."
+        },
+        {
+          "q": "What did Holmes suggest to Hopkins as a possible clue?",
+          "options": [
+            "A hiding-place behind a blind",
+            "A boat at the coast",
+            "A false name",
+            "A second burglary"
+          ],
+          "correct": 0,
+          "why": "هولمز قال إنه اقترح فكرة الـ blind (الستارة)، وهوبكنز فضّل فكرة إن الفضة اتدفنت في البركة."
+        },
+        {
+          "q": "Where does the last scene of the story take place?",
+          "options": [
+            "At Abbey Grange",
+            "In Baker Street",
+            "At Scotland Yard",
+            "At Southampton docks"
+          ],
+          "correct": 1,
+          "why": "كروكر جه البيت في بيكر ستريت، وهناك سمع هولمز وواتسون الحقيقة كلها."
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "from": 153,
+      "to": 177,
+      "titleEn": "The Verdict",
+      "titleAr": "الحكم",
+      "summaryAr": "كروكر يحكي كل حاجة: حب ماري من أول رحلة، رجوعه ولقاءه بتيريزا، دخوله من الشباك في الليلة دي، ضرب السير يوستاس لماري، والشجار اللي انتهى بضربة بالـ poker. بعدها عملوا مسرحية السرقة عشان يحموها. هولمز بيسمعه، وبعدين يعمل حاجة غريبة: يعرض عليه يختفي في 24 ساعة. كروكر يرفض إنه يهرب ويطلب إنه يواجه القانون. عند النقطة دي، هولمز يعمل محاكمة في أوضته: هو القاضي، واتسون هيئة المحلفين، والمتهم بريء.",
+      "questions": [
+        {
+          "q": "What does Crocker say he regrets?",
+          "options": [
+            "Killing Sir Eustace",
+            "Nothing for himself; only the trouble he may bring on Mary",
+            "Coming to London",
+            "Telling the truth"
+          ],
+          "correct": 1,
+          "why": "قال إنه مش نادم على حاجة تخصه، وكل اللي بيوجعه إن ماري ممكن تتورط."
+        },
+        {
+          "q": "How did Crocker get into the house?",
+          "options": [
+            "Through the kitchen door",
+            "Through the big French window, which Mary had opened for him",
+            "Through a cellar",
+            "With a key she gave him"
+          ],
+          "correct": 1,
+          "why": "خربش على شباكها الأول، وهي قالتله يلف على الشباك الفرنساوي الكبير، ولقاه مفتوح."
+        },
+        {
+          "q": "What started the fight with Sir Eustace?",
+          "options": [
+            "An argument about money",
+            "Sir Eustace struck Mary, and Crocker attacked him",
+            "Crocker was drunk",
+            "A dog attacked Crocker"
+          ],
+          "correct": 1,
+          "why": "السير يوستاس ضرب ماري، وهي صرخت، وكروكر دخل عليه، والشجار انتهى بضربة الـ poker على رأسه."
+        },
+        {
+          "q": "Why did they invent the story of the three burglars?",
+          "options": [
+            "To sell the silver",
+            "To protect Mary from suspicion",
+            "To frighten the neighbours",
+            "To get the insurance money"
+          ],
+          "correct": 1,
+          "why": "الخطة كانت من تيريزا وكروكر مع بعض: حبل الجرس، الربط، والفضة في البركة — كلها عشان ماري تبقى بعيدة عن الشبهة."
+        },
+        {
+          "q": "What does Holmes finally decide?",
+          "options": [
+            "To hand Crocker to the police",
+            "To acquit him: 'Vox populi, vox Dei'",
+            "To send him to Australia",
+            "To keep him as a prisoner in Baker Street"
+          ],
+          "correct": 1,
+          "why": "عمل محاكمة صورية في أوضته، واتسون (هيئة المحلفين) قال «غير مذنب»، فقال هولمز: بريء يا كابتن كروكر — بس ارجع لها بعد سنة."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "w": "bitterly",
+      "ar": "بقسوة شديدة",
+      "en": "in a very cold, sharp way"
+    },
+    {
+      "w": "frosty",
+      "ar": "صقيعي، شديد البرودة",
+      "en": "covered with frost; very cold"
+    },
+    {
+      "w": "amiss",
+      "ar": "فيها حاجة غلط",
+      "en": "wrong; not as it should be"
+    },
+    {
+      "w": "rattling",
+      "ar": "بيتحرك بعنف وبيخبط",
+      "en": "moving fast with a hard knocking sound"
+    },
+    {
+      "w": "reek",
+      "ar": "الدخان والرائحة الكثيفة",
+      "en": "a strong, heavy smell; thick mist"
+    },
+    {
+      "w": "summons",
+      "ar": "استدعاء",
+      "en": "an urgent call to come"
+    },
+    {
+      "w": "agitation",
+      "ar": "اضطراب وانفعال",
+      "en": "nervous worry; being upset"
+    },
+    {
+      "w": "reckon",
+      "ar": "يحسب ويقدّر",
+      "en": "to work out by counting or judging"
+    },
+    {
+      "w": "lane",
+      "ar": "طريق ريفي ضيق",
+      "en": "a narrow country road"
+    },
+    {
+      "w": "lodge",
+      "ar": "بيت البوابة",
+      "en": "the small house at the gate of a big estate"
+    },
+    {
+      "w": "inspector",
+      "ar": "مفتش شرطة",
+      "en": "a police officer of middle rank"
+    },
+    {
+      "w": "poker",
+      "ar": "المِحراك، سيخ تحريك النار",
+      "en": "an iron bar used to move coal in a fire"
+    },
+    {
+      "w": "morning-room",
+      "ar": "غرفة استقبال نهارية",
+      "en": "a sitting room used during the day"
+    },
+    {
+      "w": "graceful",
+      "ar": "رشيق وأنيق",
+      "en": "moving in a smooth, elegant way"
+    },
+    {
+      "w": "haggard",
+      "ar": "منهك وشاحب",
+      "en": "looking tired and ill"
+    },
+    {
+      "w": "swelling",
+      "ar": "ورم",
+      "en": "a place on the body that has become bigger"
+    },
+    {
+      "w": "assiduously",
+      "ar": "باجتهاد ومواظبة",
+      "en": "with careful, steady effort"
+    },
+    {
+      "w": "couch",
+      "ar": "أريكة",
+      "en": "a long soft seat"
+    },
+    {
+      "w": "servants",
+      "ar": "الخدم",
+      "en": "people employed to work in a house"
+    },
+    {
+      "w": "wing",
+      "ar": "جناح في البيت",
+      "en": "a part of a large building"
+    },
+    {
+      "w": "senseless",
+      "ar": "فاقد الوعي",
+      "en": "unconscious"
+    },
+    {
+      "w": "scream",
+      "ar": "صرخة",
+      "en": "a loud, high cry of fear"
+    },
+    {
+      "w": "wits",
+      "ar": "العقل والصواب",
+      "en": "the ability to think clearly"
+    },
+    {
+      "w": "fiend",
+      "ar": "شيطان، وحش",
+      "en": "a cruel, evil person"
+    },
+    {
+      "w": "sober",
+      "ar": "غير سكران",
+      "en": "not drunk"
+    },
+    {
+      "w": "scandal",
+      "ar": "فضيحة",
+      "en": "behaviour that shocks people"
+    },
+    {
+      "w": "decanter",
+      "ar": "قوارير المشروبات",
+      "en": "glass bottles for serving wine"
+    },
+    {
+      "w": "baronet",
+      "ar": "بارونيت (لقب إنجليزي)",
+      "en": "a British title below a baron"
+    },
+    {
+      "w": "plate",
+      "ar": "أواني فضية",
+      "en": "silver dishes and tableware"
+    },
+    {
+      "w": "sideboard",
+      "ar": "بوفيه، خزانة الأواني",
+      "en": "a piece of furniture for dishes and bottles"
+    },
+    {
+      "w": "bell-rope",
+      "ar": "حبل الجرس",
+      "en": "the rope used to ring a servant's bell"
+    },
+    {
+      "w": "fray",
+      "ar": "مهترئ، منثور الأطراف",
+      "en": "with threads loose at the end"
+    },
+    {
+      "w": "corkscrew",
+      "ar": "بريمة الفلين",
+      "en": "a tool for pulling a cork out of a bottle"
+    },
+    {
+      "w": "beeswing",
+      "ar": "رواسب النبيذ القديم",
+      "en": "a thin crust that forms in old wine"
+    },
+    {
+      "w": "dregs",
+      "ar": "الثمالة، الباقي في القاع",
+      "en": "the last drops left in a glass"
+    },
+    {
+      "w": "inconceivable",
+      "ar": "مش ممكن يتخيل",
+      "en": "impossible to believe"
+    },
+    {
+      "w": "cunning",
+      "ar": "ماكر",
+      "en": "clever in a secret, tricky way"
+    },
+    {
+      "w": "mantelpiece",
+      "ar": "رف فوق المدفأة",
+      "en": "the shelf above a fireplace"
+    },
+    {
+      "w": "bracket",
+      "ar": "حامل، دعامة",
+      "en": "a support fixed to a wall"
+    },
+    {
+      "w": "infer",
+      "ar": "يستنتج",
+      "en": "to reach a conclusion from facts"
+    },
+    {
+      "w": "wager",
+      "ar": "يراهن",
+      "en": "to bet"
+    },
+    {
+      "w": "nurse",
+      "ar": "مربية، حاضنة",
+      "en": "a woman who looks after a child"
+    },
+    {
+      "w": "wary",
+      "ar": "حذر",
+      "en": "careful because of possible danger"
+    },
+    {
+      "w": "taciturn",
+      "ar": "قليل الكلام",
+      "en": "saying very little"
+    },
+    {
+      "w": "ungracious",
+      "ar": "فظ، غير ودود",
+      "en": "rude and not polite"
+    },
+    {
+      "w": "impudent",
+      "ar": "وقح",
+      "en": "rude and not showing respect"
+    },
+    {
+      "w": "frank",
+      "ar": "صريح",
+      "en": "honest and direct"
+    },
+    {
+      "w": "hesitation",
+      "ar": "تردد",
+      "en": "a pause before deciding"
+    },
+    {
+      "w": "warrant",
+      "ar": "أمر قضائي، مذكرة توقيف",
+      "en": "a legal document allowing arrest"
+    },
+    {
+      "w": "wizard",
+      "ar": "ساحر (مجازاً: عبقري)",
+      "en": "a man with magic powers; here, a genius"
+    },
+    {
+      "w": "eccentric",
+      "ar": "غريب الأطوار",
+      "en": "strange and unusual"
+    },
+    {
+      "w": "hiding-place",
+      "ar": "مخبأ",
+      "en": "a place to hide something"
+    },
+    {
+      "w": "setback",
+      "ar": "انتكاسة، ضربة",
+      "en": "a problem that delays progress"
+    },
+    {
+      "w": "fatal",
+      "ar": "قاتل، مهلك",
+      "en": "causing failure or death"
+    },
+    {
+      "w": "gang",
+      "ar": "عصابة",
+      "en": "an organised group of criminals"
+    },
+    {
+      "w": "commend",
+      "ar": "يطرح، يوصي بفكرة",
+      "en": "to recommend something to someone"
+    },
+    {
+      "w": "allude",
+      "ar": "أشار إلى",
+      "en": "mentioned indirectly"
+    },
+    {
+      "w": "unofficial",
+      "ar": "غير رسمي",
+      "en": "not part of the official record"
+    },
+    {
+      "w": "disclose",
+      "ar": "يفصح، يكشف",
+      "en": "to make something known"
+    },
+    {
+      "w": "traitor",
+      "ar": "خائن",
+      "en": "someone who betrays a duty"
+    },
+    {
+      "w": "telegram",
+      "ar": "برقية",
+      "en": "a short message sent by wire"
+    },
+    {
+      "w": "specimen",
+      "ar": "نموذج، عيّنة",
+      "en": "a fine example of something"
+    },
+    {
+      "w": "sunburned",
+      "ar": "مسمرّ من الشمس",
+      "en": "darkened by the sun"
+    },
+    {
+      "w": "accursed",
+      "ar": "ملعون",
+      "en": "hated; cursed"
+    },
+    {
+      "w": "voyage",
+      "ar": "رحلة بحرية",
+      "en": "a long journey by ship"
+    },
+    {
+      "w": "promote",
+      "ar": "ترقّى",
+      "en": "given a higher rank"
+    },
+    {
+      "w": "crept",
+      "ar": "تسلّل",
+      "en": "moved slowly and quietly"
+    },
+    {
+      "w": "whisper",
+      "ar": "همس",
+      "en": "spoke very quietly"
+    },
+    {
+      "w": "curse",
+      "ar": "يلعن",
+      "en": "to say bad words about someone"
+    },
+    {
+      "w": "provocation",
+      "ar": "استفزاز",
+      "en": "something that makes someone angry"
+    },
+    {
+      "w": "legitimate",
+      "ar": "مشروع، مبرر",
+      "en": "allowed and reasonable"
+    },
+    {
+      "w": "jury",
+      "ar": "هيئة المحلفين",
+      "en": "the group that decides guilt in court"
+    },
+    {
+      "w": "prisoner",
+      "ar": "سجين، متهم",
+      "en": "someone held by the law"
+    },
+    {
+      "w": "evidence",
+      "ar": "الأدلة",
+      "en": "facts that show what happened"
+    },
+    {
+      "w": "guilty",
+      "ar": "مذنب",
+      "en": "having done the wrong thing"
+    },
+    {
+      "w": "acquitted",
+      "ar": "تبرّأ",
+      "en": "declared not guilty"
+    },
+    {
+      "w": "victim",
+      "ar": "ضحية",
+      "en": "someone hurt by a crime"
+    },
+    {
+      "w": "justify",
+      "ar": "يبرر",
+      "en": "to show something was right"
+    },
+    {
+      "w": "pronounce",
+      "ar": "أصدر (حكماً)",
+      "en": "said formally, as a judgment"
+    },
+    {
+      "w": "instinct",
+      "ar": "حَدْس، فطرة",
+      "en": "a feeling that tells you something without proof"
+    },
+    {
+      "w": "vintage",
+      "ar": "نوع ومحصول النبيذ",
+      "en": "the year and quality of a wine"
+    },
+    {
+      "w": "drawer",
+      "ar": "درج",
+      "en": "a sliding box in a piece of furniture"
+    },
+    {
+      "w": "linen",
+      "ar": "بياض، أقمشة المائدة",
+      "en": "table cloths and household cloth"
+    },
+    {
+      "w": "candle",
+      "ar": "شمعة",
+      "en": "a stick of wax that gives light"
+    },
+    {
+      "w": "curtain",
+      "ar": "ستارة",
+      "en": "cloth hung over a window"
+    },
+    {
+      "w": "hearthrug",
+      "ar": "سجادة أمام المدفأة",
+      "en": "the rug in front of a fireplace"
+    },
+    {
+      "w": "panelling",
+      "ar": "تكسية خشبية للحيطان",
+      "en": "wooden covering on a wall"
+    },
+    {
+      "w": "savage",
+      "ar": "وحشي، عنيف",
+      "en": "very violent"
+    },
+    {
+      "w": "knots",
+      "ar": "عُقَد",
+      "en": "places where rope is tied"
+    },
+    {
+      "w": "cord",
+      "ar": "حبل رفيع",
+      "en": "a thin rope"
+    },
+    {
+      "w": "corroboration",
+      "ar": "تأكيد، دعم للرواية",
+      "en": "extra evidence that supports a story"
+    },
+    {
+      "w": "accomplice",
+      "ar": "شريك في الجريمة",
+      "en": "a person who helps another commit a crime"
+    },
+    {
+      "w": "phenomenon",
+      "ar": "ظاهرة",
+      "en": "a fact or event you can observe"
+    },
+    {
+      "w": "ransack",
+      "ar": "ينهب، يقلّب المكان",
+      "en": "to search a place roughly, stealing things"
+    },
+    {
+      "w": "vivid",
+      "ar": "واضح وقوي",
+      "en": "very clear and strong"
+    },
+    {
+      "w": "austere",
+      "ar": "صارم، متزمت",
+      "en": "severe and strict in manner"
+    },
+    {
+      "w": "gaunt",
+      "ar": "نحيف ومنهك",
+      "en": "very thin, often from worry or illness"
+    },
+    {
+      "w": "devote",
+      "ar": "مخلص",
+      "en": "full of love and loyalty"
+    },
+    {
+      "w": "suspicion",
+      "ar": "شك، ريبة",
+      "en": "a feeling that something is wrong"
+    },
+    {
+      "w": "agitate",
+      "ar": "مضطرب، منفعل",
+      "en": "upset and nervous"
+    },
+    {
+      "w": "clue",
+      "ar": "دليل، خيط للتحقيق",
+      "en": "a fact that helps solve a mystery"
+    }
+  ],
+  "placement": [
+    {
+      "q": "She ___ to the market every Friday.",
+      "options": [
+        "go",
+        "goes",
+        "going",
+        "gone"
+      ],
+      "correct": 1,
+      "level": "A1"
+    },
+    {
+      "q": "There isn't ___ milk in the fridge.",
+      "options": [
+        "some",
+        "any",
+        "many",
+        "a"
+      ],
+      "correct": 1,
+      "level": "A1"
+    },
+    {
+      "q": "I have lived in Cairo ___ 2019.",
+      "options": [
+        "for",
+        "since",
+        "from",
+        "during"
+      ],
+      "correct": 1,
+      "level": "A2"
+    },
+    {
+      "q": "This book is ___ interesting than the last one.",
+      "options": [
+        "much",
+        "more",
+        "most",
+        "many"
+      ],
+      "correct": 1,
+      "level": "A2"
+    },
+    {
+      "q": "If I ___ more time, I would read every day.",
+      "options": [
+        "have",
+        "had",
+        "will have",
+        "am having"
+      ],
+      "correct": 1,
+      "level": "B1"
+    },
+    {
+      "q": "The police ___ the man who robbed the bank last night.",
+      "options": [
+        "arrested",
+        "have arrested",
+        "were arresting",
+        "has arrested"
+      ],
+      "correct": 1,
+      "level": "B1"
+    },
+    {
+      "q": "I love this song. So ___ I.",
+      "options": [
+        "am",
+        "do",
+        "did",
+        "have"
+      ],
+      "correct": 1,
+      "level": "B1"
+    },
+    {
+      "q": "By the time we arrived, the film ___.",
+      "options": [
+        "started",
+        "has started",
+        "had started",
+        "was starting"
+      ],
+      "correct": 2,
+      "level": "B2"
+    },
+    {
+      "q": "She spoke ___ she had never seen him before.",
+      "options": [
+        "as if",
+        "like",
+        "as",
+        "such as"
+      ],
+      "correct": 0,
+      "level": "B2"
+    },
+    {
+      "q": "He is said ___ a fortune in shipping.",
+      "options": [
+        "to make",
+        "to have made",
+        "making",
+        "made"
+      ],
+      "correct": 1,
+      "level": "C1"
+    },
+    {
+      "q": "Hardly ___ the room when the phone rang.",
+      "options": [
+        "he had entered",
+        "had he entered",
+        "he entered",
+        "did he entered"
+      ],
+      "correct": 1,
+      "level": "C1"
+    },
+    {
+      "q": "The report was ___ criticised for its vague conclusions.",
+      "options": [
+        "widely",
+        "wide",
+        "wideness",
+        "widening"
+      ],
+      "correct": 0,
+      "level": "C1"
+    }
+  ]
+}

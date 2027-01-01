@@ -1,0 +1,147 @@
+[
+ {
+  "check": "home loads with the story title",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "nav has six sections",
+  "ok": true,
+  "detail": "6"
+ },
+ {
+  "check": "his photo is on the home page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "plan shows today's reading",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "library lists 8 chapters",
+  "ok": true,
+  "detail": "8"
+ },
+ {
+  "check": "section 1 renders paragraphs",
+  "ok": true,
+  "detail": "14 paragraphs"
+ },
+ {
+  "check": "Arabic summary is shown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "glossed words are clickable",
+  "ok": true,
+  "detail": "10 glossed words"
+ },
+ {
+  "check": "glossary sheet opens with an Arabic meaning",
+  "ok": true,
+  "detail": "bitterly -> × |  | bitterly |  | بقسوة شديدة |  | in a very cold, sharp "
+ },
+ {
+  "check": "marking a section read is recorded",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "section quiz scores 5/5 when all answers are right",
+  "ok": true,
+  "detail": "5 من 5 · ناجح ✓  تمام. القسم ده خلص.  راجع القسم أعد الاختبا"
+ },
+ {
+  "check": "quiz result is saved and passed",
+  "ok": true,
+  "detail": "{\"1\": {\"score\": 5, \"total\": 5, \"passed\": true, \"date\": \"2027-01-01\"}}"
+ },
+ {
+  "check": "a wrong answer is marked wrong and explained",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "vocabulary card shows an English word",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "Arabic meaning reveals",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "reviewing a word is saved",
+  "ok": true,
+  "detail": "0 -> 1"
+ },
+ {
+  "check": "vocabulary quiz runs 10 questions and scores",
+  "ok": true,
+  "detail": "من 10"
+ },
+ {
+  "check": "placement test returns a level",
+  "ok": true,
+  "detail": "A1"
+ },
+ {
+  "check": "final exam draws 20 questions",
+  "ok": true,
+  "detail": "سؤال 1 من 20 · من قسم 8"
+ },
+ {
+  "check": "final exam scores 20/20",
+  "ok": true,
+  "detail": "20 من 20 · ناجح ✓  خلصت القصة والامتحان. شهادتك جا"
+ },
+ {
+  "check": "certificate carries his name",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "certificate shows the exam result",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "progress survives a reload",
+  "ok": true,
+  "detail": "أهلاً يا عامر مغامرة بيت آبي جرانج  آرثر كونان دويل · مستوى B1 · 8 أقسام · 9,125"
+ },
+ {
+  "check": "progress map lists 8 stations",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "about page names the source",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "day mode toggles",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "mobile shows the bottom nav",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "no requests to any other service",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "no console errors",
+  "ok": true,
+  "detail": ""
+ }
+]
