@@ -57,3 +57,16 @@ a word in the text, so a typo in the word list shows up immediately.
   the structure the reference site uses (top bar, right-hand tab rail, pearl cards
   on a dark ground, one accent colour) because that shape was the request; every
   line of it here is written from scratch.
+
+## The experience layer
+
+The site is written to feel like a friend walking him through the story, not a system
+checking him:
+
+- Warm, conversational Arabic throughout (plan, quizzes, empty states, buttons).
+- Small rewards: a toast when a section is finished or a quiz is passed, eight badges
+  that light up as he goes, and a thin progress line under the top bar.
+- Reading comfort: 18px reading type with a wider measure, an A+ / A- control that is
+  remembered, and a progress bar inside the article that fills as he reads.
+- A per-question review on every result screen, so a wrong answer shows the right one.
+- Day mode: a warmer cream palette next to the dark one, toggled from the header.
