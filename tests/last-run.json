@@ -27,7 +27,7 @@
  {
   "check": "library lists the whole library",
   "ok": true,
-  "detail": "13"
+  "detail": "14"
  },
  {
   "check": "section 1 renders paragraphs",
@@ -142,7 +142,7 @@
  {
   "check": "final exam draws 20 questions",
   "ok": true,
-  "detail": "سؤال 1 من 20 · من قسم 3"
+  "detail": "سؤال 1 من 20 · من قسم 1"
  },
  {
   "check": "final exam scores 20/20",
@@ -162,12 +162,12 @@
  {
   "check": "progress survives a reload",
   "ok": true,
-  "detail": "2/20"
+  "detail": "2/28"
  },
  {
   "check": "progress map covers the whole library",
   "ok": true,
-  "detail": "20"
+  "detail": "28"
  },
  {
   "check": "about page names the source",
