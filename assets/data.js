@@ -2147,6 +2147,188 @@ window.DATA = {
      "en": "a strong wish for more than you need"
     }
    ]
+  },
+  {
+   "id": "fox-and-stork",
+   "titleEn": "The Fox and the Stork",
+   "titleAr": "الثعلب واللقلق",
+   "level": "A2",
+   "authorAr": "إيسوب",
+   "moralAr": "عامِل الناس بالطريقة اللي تقدر تتحمّلها لو اتعملت معاك.",
+   "words": 181,
+   "sections": [
+    {
+     "n": 1,
+     "titleEn": "The Fox and the Stork",
+     "titleAr": "الثعلب واللقلق",
+     "summaryAr": "الثعلب عزم اللقلق على العشا وحطّ الأكل في طبق مسطّح، فاللقلق بمنقاره الطويل ما قدرش ياكل. اللقلق ردّ العزومة وحطّ الأكل في إبريق طويل بفتحة ضيقة، فالثعلب ما قدرش يدخل بوزه. الدرس: اللي بتعمله مع الناس بيتردّ لك بنفس الطريقة.",
+     "words": 181,
+     "minutes": 1,
+     "paras": [
+      "At one time the Fox and the <b class=\"gl\" data-w=\"stork\">Stork</b> were on visiting terms and seemed very good friends. So the Fox invited the Stork to dinner, and for a joke put nothing before her but some soup in a very <b class=\"gl\" data-w=\"shallow\">shallow</b> dish. This the Fox could easily <b class=\"gl\" data-w=\"lap\">lap</b> up, but the Stork could only wet the end of her long <b class=\"gl\" data-w=\"bill\">bill</b> in it, and left the meal as hungry as when she began. ‘I am sorry,’",
+      "said the Fox, ‘the soup is not to your liking.’ ‘Pray do not <b class=\"gl\" data-w=\"apologise\">apologise</b>,’ said the Stork. ‘I hope you will return this visit, and come and dine with me soon.’",
+      "So a day was appointed when the Fox should visit the Stork; but when they were seated at table all that was for their dinner was contained in a very long-necked jar with a narrow mouth, in which the Fox could not insert his <b class=\"gl\" data-w=\"snout\">snout</b>, so all he could manage to do was to lick the outside of the jar. ‘I will not apologise for the dinner,’ said the Stork: ‘One bad turn deserves another.’"
+     ],
+     "questions": [
+      {
+       "q": "Why could the Stork not eat the soup?",
+       "options": [
+        "It was too hot",
+        "It was in a shallow dish and her bill is long",
+        "There was no soup",
+        "The Fox ate it all"
+       ],
+       "correct": 1,
+       "why": "الطبق كان مسطّح واللقلق منقاره طويل، فما قدرش يشرب."
+      },
+      {
+       "q": "How did the Stork get her revenge?",
+       "options": [
+        "She shouted at the Fox",
+        "She served dinner in a long narrow jar",
+        "She never invited him",
+        "She took the soup away"
+       ],
+       "correct": 1,
+       "why": "حطّت الأكل في إبريق طويل بفتحة ضيقة، فالثعلب ما قدرش يدخل بوزه."
+      },
+      {
+       "q": "What is the lesson?",
+       "options": [
+        "Foxes are clever",
+        "Treat others as you would be treated",
+        "Soup is hard to eat",
+        "Never invite friends"
+       ],
+       "correct": 1,
+       "why": "اللي عمله الثعلب رجعله، وده معنى «العاملة بالمثل»."
+      }
+     ]
+    }
+   ],
+   "glossary": [
+    {
+     "w": "stork",
+     "ar": "لقلق",
+     "en": "a tall bird with a long beak and legs"
+    },
+    {
+     "w": "shallow",
+     "ar": "مسطّح",
+     "en": "not deep"
+    },
+    {
+     "w": "lap",
+     "ar": "يلحس بلسانه",
+     "en": "to drink with the tongue"
+    },
+    {
+     "w": "bill",
+     "ar": "منقار الطير",
+     "en": "a bird's long hard mouth"
+    },
+    {
+     "w": "apologise",
+     "ar": "يعتذر",
+     "en": "to say sorry"
+    },
+    {
+     "w": "snout",
+     "ar": "بوز الحيوان",
+     "en": "the long nose of an animal"
+    }
+   ]
+  },
+  {
+   "id": "fox-and-cat",
+   "titleEn": "The Fox and the Cat",
+   "titleAr": "الثعلب والقطة",
+   "level": "B1",
+   "authorAr": "إيسوب",
+   "moralAr": "طريقة واحدة تعرفها صح أحسن من مية طريقة مش مضمونة.",
+   "words": 151,
+   "sections": [
+    {
+     "n": 1,
+     "titleEn": "The Fox and the Cat",
+     "titleAr": "الثعلب والقطة",
+     "summaryAr": "الثعلب كان بيتفاخر على القطة بإن عنده مية طريقة للهروب من أعدائه، والقطة عندها طريقة واحدة بس. لما سمعوا صوت كلاب الصيد، القطة طلعت الشجرة في لحظة ونجت، والثعلب فضل يفكر في أنهي طريقة يستخدم لحد ما الكلاب وصلته. الدرس: طريقة واحدة مضمونة أحسن من مية طريقة مش متأكد منها.",
+     "words": 151,
+     "minutes": 1,
+     "paras": [
+      "A Fox was <b class=\"gl\" data-w=\"boasting\">boasting</b> to a Cat of its clever devices for escaping its enemies. ‘I have a whole bag of <b class=\"gl\" data-w=\"tricks\">tricks</b>,’ he said, ‘which contains a hundred ways of escaping my enemies.’ ‘I have only one,’",
+      "said the Cat; ‘but I can generally manage with that.’ Just at that moment they heard the cry of a pack of <b class=\"gl\" data-w=\"hounds\">hounds</b> coming towards them, and the Cat immediately scampered up a tree and hid herself in the <b class=\"gl\" data-w=\"boughs\">boughs</b>. ‘This is my plan,’ said the Cat.",
+      "‘What are you going to do?’ The Fox thought first of one way, then of another, and while he was <b class=\"gl\" data-w=\"debating\">debating</b> the hounds came nearer and nearer, and at last the Fox in his confusion was caught up by the hounds and soon killed by the huntsmen. Miss Puss, who had been looking on, said: ‘Better one safe way than a hundred on which you cannot <b class=\"gl\" data-w=\"reckon\">reckon</b>.’"
+     ],
+     "questions": [
+      {
+       "q": "How many tricks did the Fox claim to have?",
+       "options": [
+        "One",
+        "Ten",
+        "A hundred",
+        "None"
+       ],
+       "correct": 2,
+       "why": "قال إن عنده «شنطة» فيها مية طريقة للهروب."
+      },
+      {
+       "q": "What did the Cat do when the hounds came?",
+       "options": [
+        "She ran to the Fox",
+        "She climbed a tree",
+        "She hid in a bush",
+        "She fought them"
+       ],
+       "correct": 1,
+       "why": "القطة طلعت الشجرة على طول، وده كان خطتها الوحيدة."
+      },
+      {
+       "q": "Why did the Fox get caught?",
+       "options": [
+        "He could not climb",
+        "He was too slow",
+        "He kept choosing between his many plans",
+        "He wanted to fight"
+       ],
+       "correct": 2,
+       "why": "فضل يقلّب في أفكاره الكتير لحد ما الكلاب وصلت."
+      }
+     ]
+    }
+   ],
+   "glossary": [
+    {
+     "w": "boasting",
+     "ar": "يتفاخر",
+     "en": "talking with too much pride"
+    },
+    {
+     "w": "tricks",
+     "ar": "حِيَل",
+     "en": "clever plans to escape or deceive"
+    },
+    {
+     "w": "hounds",
+     "ar": "كلاب صيد",
+     "en": "dogs trained to hunt"
+    },
+    {
+     "w": "boughs",
+     "ar": "أفرع كبيرة",
+     "en": "large branches of a tree"
+    },
+    {
+     "w": "debating",
+     "ar": "يفكر ويجادل نفسه",
+     "en": "thinking about a choice"
+    },
+    {
+     "w": "reckon",
+     "ar": "يعتمد على",
+     "en": "to count on something"
+    }
+   ]
   }
  ],
  "deck": [
@@ -3103,6 +3285,66 @@ window.DATA = {
    "ar": "طمع",
    "en": "a strong wish for more than you need",
    "story": "goose-golden-eggs"
+  },
+  {
+   "w": "stork",
+   "ar": "لقلق",
+   "en": "a tall bird with a long beak and legs",
+   "story": "fox-and-stork"
+  },
+  {
+   "w": "shallow",
+   "ar": "مسطّح",
+   "en": "not deep",
+   "story": "fox-and-stork"
+  },
+  {
+   "w": "lap",
+   "ar": "يلحس بلسانه",
+   "en": "to drink with the tongue",
+   "story": "fox-and-stork"
+  },
+  {
+   "w": "bill",
+   "ar": "منقار الطير",
+   "en": "a bird's long hard mouth",
+   "story": "fox-and-stork"
+  },
+  {
+   "w": "apologise",
+   "ar": "يعتذر",
+   "en": "to say sorry",
+   "story": "fox-and-stork"
+  },
+  {
+   "w": "snout",
+   "ar": "بوز الحيوان",
+   "en": "the long nose of an animal",
+   "story": "fox-and-stork"
+  },
+  {
+   "w": "tricks",
+   "ar": "حِيَل",
+   "en": "clever plans to escape or deceive",
+   "story": "fox-and-cat"
+  },
+  {
+   "w": "hounds",
+   "ar": "كلاب صيد",
+   "en": "dogs trained to hunt",
+   "story": "fox-and-cat"
+  },
+  {
+   "w": "boughs",
+   "ar": "أفرع كبيرة",
+   "en": "large branches of a tree",
+   "story": "fox-and-cat"
+  },
+  {
+   "w": "debating",
+   "ar": "يفكر ويجادل نفسه",
+   "en": "thinking about a choice",
+   "story": "fox-and-cat"
   }
  ],
  "sections": [

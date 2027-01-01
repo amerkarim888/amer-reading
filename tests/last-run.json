@@ -27,7 +27,7 @@
  {
   "check": "library lists the whole library",
   "ok": true,
-  "detail": "11"
+  "detail": "13"
  },
  {
   "check": "section 1 renders paragraphs",
@@ -162,12 +162,12 @@
  {
   "check": "progress survives a reload",
   "ok": true,
-  "detail": "2/18"
+  "detail": "2/20"
  },
  {
   "check": "progress map covers the whole library",
   "ok": true,
-  "detail": "18"
+  "detail": "20"
  },
  {
   "check": "about page names the source",

@@ -110,7 +110,7 @@ def main():
             if text:
                 text = re.sub(r"^[.’”]+\s*", "", text.strip())
                 # a few stories ran into the next title on the same page
-                for marker in [" The Fox, the Cock, and the Dog "]:
+                for marker in [st.get("stopAt") or " The Fox, the Cock, and the Dog ", " The Fox, the Cock, and the Dog "]:
                     if marker in text:
                         text = text.split(marker)[0].strip()
             if not text:
