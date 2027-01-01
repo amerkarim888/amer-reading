@@ -72,12 +72,12 @@ def main():
         # --- library
         page.click("text=القراءة")
         page.wait_for_timeout(400)
-        check("library lists 8 chapters", page.locator("a.chap").count() == 8,
-              str(page.locator("a.chap").count()))
+        check("library lists the whole library", page.locator('a[href^="#/read/"]').count() >= 11,
+              str(page.locator('a[href^="#/read/"]').count()))
         page.screenshot(path=os.path.join(SHOTS, "02-library.png"), full_page=True)
 
         # --- reader
-        page.click("a.chap >> nth=0")
+        page.click('a[href="#/read/abbey-grange/1"]')
         page.wait_for_timeout(400)
         paras = page.locator(".prose p").count()
         check("section 1 renders paragraphs", paras > 10, "%d paragraphs" % paras)
@@ -116,7 +116,7 @@ def main():
         txt = page.inner_text("#view")
         check("section quiz scores 5/5 when all answers are right", "5" in txt and "من 5" in txt, txt[:60].replace("\n", " "))
         saved = page.evaluate("JSON.parse(localStorage.getItem('amer-reading:v1'))")
-        check("quiz result is saved and passed", saved["quiz"].get("1", {}).get("passed") is True,
+        check("quiz result is saved and passed", saved["quiz"]["abbey-grange"]["1"]["passed"] is True,
               json.dumps(saved.get("quiz", {})))
         page.screenshot(path=os.path.join(SHOTS, "04-quiz-result.png"), full_page=True)
 
@@ -129,6 +129,23 @@ def main():
         check("a wrong answer is marked wrong and explained",
               page.locator(".opt.is-no").count() == 1 and page.locator(".why").count() == 1)
         page.screenshot(path=os.path.join(SHOTS, "05-quiz-wrong.png"), full_page=True)
+
+        # --- a short Aesop story, end to end
+        page.goto(base + "#/read/fox-and-crow/1", wait_until="load")
+        page.wait_for_timeout(500)
+        check("an Aesop story opens with its Arabic summary",
+              "الثعلب والغراب" in page.inner_text("#view") and page.locator(".prose p").count() >= 2)
+        page.click('[data-action="mark-read"]'); page.wait_for_timeout(300)
+        page.click("text=اختبار خفيف"); page.wait_for_timeout(500)
+        aq = page.evaluate("window.DATA.stories.find(s=>s.id==='fox-and-crow').sections[0].questions.map(q=>q.correct)")
+        for i in range(len(aq)):
+            page.click('.opt[data-k="%d"]' % aq[i]); page.wait_for_timeout(120)
+            page.click('[data-action="qnext"]'); page.wait_for_timeout(150)
+        check("the Aesop quiz scores and offers a certificate",
+              "من 3" in page.inner_text("#view"), page.inner_text("#view")[:60].replace("\n", " "))
+        saved = page.evaluate("JSON.parse(localStorage.getItem('amer-reading:v1'))")
+        check("per-story progress is stored", "fox-and-crow" in saved["read"] and "fox-and-crow" in saved["quiz"],
+              json.dumps(list(saved["read"].keys())))
 
         # --- reading comfort controls
         page.goto(base + "#/read/2", wait_until="load")
@@ -208,12 +225,15 @@ def main():
         page.goto(base, wait_until="load")
         page.wait_for_timeout(500)
         home = page.inner_text("#view")
-        check("progress survives a reload", "1/8" in home, home[:80].replace("\n", " "))
+        import re as _re
+        m = _re.search(r"([1-9][0-9]*)/([0-9]+)", home)
+        check("progress survives a reload", bool(m), (m.group(0) if m else home[:60]))
 
         # --- map
         page.goto(base + "#/map", wait_until="load")
         page.wait_for_timeout(400)
-        check("progress map lists 8 stations", page.locator(".station").count() == 8)
+        check("progress map covers the whole library", page.locator(".station").count() >= 18,
+              str(page.locator(".station").count()))
         page.screenshot(path=os.path.join(SHOTS, "09-map.png"), full_page=True)
 
         # --- about

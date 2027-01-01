@@ -25,9 +25,9 @@
   "detail": "8"
  },
  {
-  "check": "library lists 8 chapters",
+  "check": "library lists the whole library",
   "ok": true,
-  "detail": "8"
+  "detail": "11"
  },
  {
   "check": "section 1 renders paragraphs",
@@ -57,22 +57,37 @@
  {
   "check": "a friendly toast rewards finishing a section",
   "ok": true,
-  "detail": "خلصت القسم 1، فاضل 7 وتبقى قرأت القصة كلها"
+  "detail": "خلصت قسم من «مغامرة بيت آبي جرانج»، فاضل 7 وتبقى خلّصتها"
  },
  {
   "check": "section quiz scores 5/5 when all answers are right",
   "ok": true,
-  "detail": "5 من 5 · نجحت  تمام أوي. القسم ده بقى وراك، واللي بعده مستني"
+  "detail": "5 من 5 · نجحت  تمام أوي. اللي بعده مستنيك.  ✓ What wakes Dr "
  },
  {
   "check": "quiz result is saved and passed",
   "ok": true,
-  "detail": "{\"1\": {\"score\": 5, \"total\": 5, \"passed\": true, \"date\": \"2027-01-01\"}}"
+  "detail": "{\"abbey-grange\": {\"1\": {\"score\": 5, \"total\": 5, \"passed\": true, \"date\": \"2027-01-01\"}}}"
  },
  {
   "check": "a wrong answer is marked wrong and explained",
   "ok": true,
   "detail": ""
+ },
+ {
+  "check": "an Aesop story opens with its Arabic summary",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "the Aesop quiz scores and offers a certificate",
+  "ok": true,
+  "detail": "3 من 3 · نجحت  القصة دي خلصت بالكامل. شهادتها جاهزة في صفحة "
+ },
+ {
+  "check": "per-story progress is stored",
+  "ok": true,
+  "detail": "[\"abbey-grange\", \"fox-and-crow\"]"
  },
  {
   "check": "reader text size control works",
@@ -112,7 +127,7 @@
  {
   "check": "final exam draws 20 questions",
   "ok": true,
-  "detail": "سؤال 1 من 20 · من قسم 8"
+  "detail": "سؤال 1 من 20 · من قسم 4"
  },
  {
   "check": "final exam scores 20/20",
@@ -132,12 +147,12 @@
  {
   "check": "progress survives a reload",
   "ok": true,
-  "detail": "أهلاً يا عامر قصة شيرلوك هولمز اللي طلبتها  «مغامرة بيت آبي جرانج» كاملة وبالإنج"
+  "detail": "2/18"
  },
  {
-  "check": "progress map lists 8 stations",
+  "check": "progress map covers the whole library",
   "ok": true,
-  "detail": ""
+  "detail": "18"
  },
  {
   "check": "about page names the source",

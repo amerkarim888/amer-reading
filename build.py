@@ -9,6 +9,8 @@ import json, re, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "source", "pg108.txt")
 CONTENT = os.path.join(HERE, "content.json")
+AESOP = os.path.join(HERE, "content-aesop.json")
+AESOP_TEXT = os.path.join(HERE, "source", "aesop-merged.json")
 OUT = os.path.join(HERE, "assets", "data.js")
 
 TITLE = "THE ADVENTURE OF THE ABBEY GRANGE"
@@ -31,6 +33,10 @@ def parse_paragraphs(path):
     if buf:
         paras.append(" ".join(buf).strip())
     return [p for p in paras if p and not p.startswith("[Illustration")]
+
+
+def esc_attr(t):
+    return esc(t).replace('"', "&quot;")
 
 
 def esc(t):
@@ -82,8 +88,78 @@ def main():
             "paras": html_paras,
         })
 
+    # ---------- library ----------
+    stories = [{
+        "id": "abbey-grange",
+        "titleEn": content["story"]["title"],
+        "titleAr": content["story"]["titleAr"],
+        "level": content["story"]["level"],
+        "authorAr": content["story"]["authorAr"],
+        "words": sum(s["words"] for s in sections_out),
+        "sections": sections_out,
+        "glossary": [{"w": g["w"], "ar": g["ar"], "en": g["en"]} for g in glossary],
+    }]
+
+    if os.path.exists(AESOP):
+        raw = {x["title"]: x["text"] for x in json.load(open(AESOP_TEXT, encoding="utf-8"))}
+        for st in json.load(open(AESOP, encoding="utf-8"))["stories"]:
+            text = raw.get(st["sourceTitle"])
+            if not text:
+                print("  !! no source text for", st["id"])
+                continue
+            # split into 2-4 readable paragraphs on sentence boundaries
+            sents = re.split(r"(?<=[.!?’])\s+", text.strip())
+            target = max(2, min(4, round(len(sents) / 4)))
+            per = max(1, round(len(sents) / target))
+            paras = [" ".join(sents[i:i + per]) for i in range(0, len(sents), per)]
+            gl = st["glossary"]
+            pats = [(i, re.compile(r"(?<![\w-])(" + re.escape(g["w"]) + r"(?:s|es|ed|d|ing)?)(?![\w-])", re.I))
+                    for i, g in enumerate(gl)]
+            used = set()
+            html = []
+            for p in paras:
+                out = esc(p)
+                hits = 0
+                for i, rx in pats:
+                    if hits >= 3 or i in used:
+                        continue
+                    m = rx.search(out)
+                    if not m:
+                        continue
+                    out = out[:m.start()] + '<b class="gl" data-w="%s">%s</b>' % (esc_attr(gl[i]["w"]), m.group(1)) + out[m.end():]
+                    used.add(i)
+                    hits += 1
+                html.append(out)
+            words = len(text.split())
+            stories.append({
+                "id": st["id"], "titleEn": st["titleEn"], "titleAr": st["titleAr"],
+                "level": st["level"], "authorAr": "إيسوب", "moralAr": st.get("moralAr", ""),
+                "words": words,
+                "sections": [{
+                    "n": 1, "titleEn": st["titleEn"], "titleAr": st["titleAr"],
+                    "summaryAr": st["summaryAr"], "words": words,
+                    "minutes": max(1, round(words / 130)), "paras": html,
+                    "questions": st["questions"],
+                }],
+                "glossary": gl,
+            })
+            missing = [g["w"] for i, g in enumerate(gl) if i not in used]
+            if missing:
+                print("  glossary not in text (%s): %s" % (st["id"], ", ".join(missing)))
+
+    deck, seen = [], set()
+    for st in stories:
+        for g in st["glossary"]:
+            k = g["w"].lower()
+            if k in seen:
+                continue
+            seen.add(k)
+            deck.append({"w": g["w"], "ar": g["ar"], "en": g["en"], "story": st["id"]})
+
     data = {
         "story": content["story"],
+        "stories": stories,
+        "deck": deck,
         "sections": sections_out,
         "glossary": [{"w": g["w"], "ar": g["ar"], "en": g["en"]} for g in glossary],
         "placement": content["placement"],
@@ -97,6 +173,9 @@ def main():
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write(";\n")
 
+    print("stories:", len(stories), "| deck:", len(deck), "words")
+    for st in stories:
+        print("  %-22s %-8s %5d words %d section(s)" % (st["id"], st["level"], st["words"], len(st["sections"])))
     print("sections:", len(sections_out), "words:", data["totalWords"])
     for s in sections_out:
         print("  %d %-28s %5d words %2d min %2d q %2d glossed paras" % (

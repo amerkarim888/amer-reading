@@ -4,7 +4,8 @@
 
   var D = window.DATA;
   var SEC = D.sections;
-  var GLOSS = D.glossary;
+  var GLOSS = D.deck || D.glossary;
+  var STORIES = D.stories || [];
   var KEY = "amer-reading:v1";
   var NAME = "عامر كريم أحمد";
   var PASS = 0.7;
@@ -44,6 +45,20 @@
     st.streak.days = st.streak.last === dstr(y) ? (st.streak.days || 0) + 1 : 1;
     st.streak.last = t;
     save();
+  })();
+
+  // migrate the pre-library shape { read:{1:true}, quiz:{1:{}} } into per-story keys
+  (function () {
+    function wrap(o) {
+      var isOld = false, k;
+      for (k in o) if (/^[0-9]+$/.test(k)) isOld = true;
+      if (!isOld) return o || {};
+      var out = { "abbey-grange": {} };
+      for (k in o) out["abbey-grange"][k] = o[k];
+      return out;
+    }
+    st.read = wrap(st.read);
+    st.quiz = wrap(st.quiz);
   })();
 
   /* ---------------- helpers ---------------- */
@@ -91,14 +106,53 @@
     ["#/certs", "الشهادات", "cert"]
   ];
 
-  /* ---------------- progress maths ---------------- */
-  function readCount() { return Object.keys(st.read).filter(function (k) { return st.read[k]; }).length; }
-  function quizPassed() {
-    return Object.keys(st.quiz).filter(function (k) { return st.quiz[k] && st.quiz[k].passed; }).length;
+  /* ---------------- the library ---------------- */
+  function story(id) {
+    for (var i = 0; i < STORIES.length; i++) if (STORIES[i].id === id) return STORIES[i];
+    return STORIES[0];
   }
-  function pct() { return Math.round((readCount() / SEC.length) * 100); }
+  function section(sid, n) {
+    var s = story(sid);
+    for (var i = 0; i < s.sections.length; i++) if (s.sections[i].n === n) return s.sections[i];
+    return s.sections[0];
+  }
+  function isRead(sid, n) { return !!(st.read[sid] && st.read[sid][n]); }
+  function quizOf(sid, n) { return st.quiz[sid] && st.quiz[sid][n]; }
+  function storyRead(s) {
+    var c = 0;
+    s.sections.forEach(function (x) { if (isRead(s.id, x.n)) c++; });
+    return c;
+  }
+  function storyQuizzes(s) {
+    var c = 0;
+    s.sections.forEach(function (x) { var q = quizOf(s.id, x.n); if (q && q.passed) c++; });
+    return c;
+  }
+  function storyDone(s) { return storyRead(s) === s.sections.length && storyQuizzes(s) === s.sections.length; }
+  function totalSections() { return STORIES.reduce(function (a, s) { return a + s.sections.length; }, 0); }
+
+  /* ---------------- progress maths ---------------- */
+  function readCount() {
+    return STORIES.reduce(function (a, s) { return a + storyRead(s); }, 0);
+  }
+  function quizPassed() {
+    return STORIES.reduce(function (a, s) { return a + storyQuizzes(s); }, 0);
+  }
+  function pct() { return Math.round((readCount() / Math.max(1, totalSections())) * 100); }
   function nextSection() {
-    for (var i = 0; i < SEC.length; i++) if (!st.read[SEC[i].n]) return SEC[i];
+    // finish the story he is inside first, then the next one in the library
+    var started = null;
+    STORIES.forEach(function (s) {
+      var r = storyRead(s);
+      if (r > 0 && r < s.sections.length && !started) started = s;
+    });
+    var order = started ? [started].concat(STORIES.filter(function (x) { return x !== started; })) : STORIES;
+    for (var i = 0; i < order.length; i++) {
+      var s = order[i];
+      for (var k = 0; k < s.sections.length; k++) {
+        if (!isRead(s.id, s.sections[k].n)) return { story: s, s: s.sections[k] };
+      }
+    }
     return null;
   }
   function dueWords() {
@@ -139,7 +193,7 @@
     return [
       { e: "seed", t: "أول خطوة", on: read >= 1 },
       { e: "walk", t: "نص الطريق", on: read >= 4 },
-      { e: "read", t: "قارئ كامل", on: read >= SEC.length },
+      { e: "read", t: "قارئ كامل", on: STORIES.filter(storyDone).length >= 1 },
       { e: "check", t: "أول اختبار", on: passed >= 1 },
       { e: "test", t: "خمسة اختبارات", on: passed >= 5 },
       { e: "brain", t: "٢٥ كلمة", on: words >= 25 },
@@ -197,12 +251,13 @@
       '<section class="hero">' +
         '<div>' +
           '<div class="hero__hi">أهلاً يا ' + esc(NAME.split(" ")[0]) + "</div>" +
-          "<h1>قصة شيرلوك هولمز اللي طلبتها</h1>" +
-          "<p>«" + esc(D.story.titleAr) + "» كاملة وبالإنجليزي زي ما كونان دويل كتبها. " +
-          SEC.length + " أقسام صغيرة، وكل قسم معاه شرح بالعربي واختبار خفيف. ٥ دقايق في اليوم وخلاص.</p>" +
+          "<h1>مكتبتك الإنجليزية، قصة قصة</h1>" +
+          "<p>" + STORIES.length + " قصص حقيقية بالإنجليزي، من حكايات إيسوب القصيرة لحد «" +
+          esc(D.story.titleAr) + "» لشيرلوك هولمز. كل قسم معاه شرح بالعربي واختبار خفيف. " +
+          "٥ دقايق في اليوم وخلاص.</p>" +
           '<div class="row" style="margin-top:14px">' +
-            '<a class="btn" href="' + (nx ? "#/read/" + nx.n : "#/read") + '">' +
-              (nx ? "نبدأ القسم " + nx.n : "نراجع الأقسام") + "</a>" +
+            '<a class="btn" href="' + (nx ? "#/read/" + nx.story.id + "/" + nx.s.n : "#/read") + '">' +
+              (nx ? (nx.story.sections.length > 1 ? "نكمّل " + nx.story.titleAr : "نقرأ " + nx.story.titleAr) : "نراجع المكتبة") + "</a>" +
             '<a class="btn btn--ghost" href="#/test">اعرف مستواك في دقيقتين</a>' +
           "</div>" +
         "</div>" +
@@ -213,17 +268,17 @@
       '<section class="card" style="margin-top:14px">' +
         '<div class="card__head"><div><h2 class="card__title">خطة النهاردة</h2>' +
         '<p class="card__sub">حاجة صغيرة واحدة. مش لازم تخلص القصة النهاردة.</p></div>' +
-        '<div class="spacer"></div>' + ring(pct(), "من القصة") + "</div>" +
+        '<div class="spacer"></div>' + ring(pct(), "من المكتبة") + "</div>" +
         '<div class="plan">' +
-          planItem("read", nx ? "نقرأ: القسم " + nx.n + " — " + nx.titleAr : "خلّصت القصة كلها",
-                   nx ? nx.words + " كلمة، حوالي " + nx.minutes + " دقايق" : "تقدر ترجع لأي قسم في أي وقت",
-                   nx ? "#/read/" + nx.n : "#/read", !nx) +
+          planItem("read", nx ? "نقرأ: " + nx.story.titleAr + (nx.story.sections.length > 1 ? " — القسم " + nx.s.n : "") : "خلّصت المكتبة كلها",
+                   nx ? nx.s.words + " كلمة، حوالي " + nx.s.minutes + " دقايق" : "تقدر ترجع لأي قصة في أي وقت",
+                   nx ? "#/read/" + nx.story.id + "/" + nx.s.n : "#/read", !nx) +
           planItem("vocab", due ? "مراجعة سريعة: " + due + " كلمة" : "مراجعة الكلمات خلصت النهاردة",
                    due ? "دقيقتين وهما بيرجعوا في وقتهم لوحدهم" : "هيرجعوا لوحدهم بكرة، متشغلش بالك",
                    "#/vocab", due === 0) +
-          planItem("test", nx && !st.quiz[nx.n] ? "اختبار خفيف على القسم " + nx.n : "الامتحان النهائي",
-                   nx && !st.quiz[nx.n] ? "٥ أسئلة بس، وكل إجابة معاها شرح" : "٢٠ سؤال، ٧٠٪ والدنيا تمام",
-                   nx && !st.quiz[nx.n] ? "#/quiz/" + nx.n : "#/test", false) +
+          planItem("test", nx && !quizOf(nx.story.id, nx.s.n) ? "اختبار خفيف على اللي قرأته" : "الامتحان النهائي",
+                   nx && !quizOf(nx.story.id, nx.s.n) ? nx.s.questions.length + " أسئلة بس، وكل إجابة معاها شرح" : "٢٠ سؤال، ٧٠٪ والدنيا تمام",
+                   nx && !quizOf(nx.story.id, nx.s.n) ? "#/quiz/" + nx.story.id + "/" + nx.s.n : "#/test", false) +
         "</div>" +
       "</section>";
 
@@ -231,11 +286,11 @@
       '<section class="card" style="margin-top:14px">' +
         '<h2 class="card__title">إنت فين دلوقتي؟</h2>' +
         '<div class="stats" style="margin-top:12px">' +
-          '<div class="stat"><b>' + readCount() + "/" + SEC.length + "</b><span>أقسام خلّصتها</span></div>" +
+          '<div class="stat"><b>' + readCount() + "/" + totalSections() + "</b><span>أقسام خلّصتها</span></div>" +
           '<div class="stat"><b>' + qPass + "</b><span>اختبارات نجحت فيها</span></div>" +
           '<div class="stat"><b>' + knownWords() + "</b><span>كلمات اتحفظت</span></div>" +
-          '<div class="stat"><b>' + (st.exam ? st.exam.score + "/" + st.exam.total : "—") +
-          "</b><span>الامتحان النهائي</span></div>" +
+          '<div class="stat"><b>' + STORIES.filter(storyDone).length + "/" + STORIES.length +
+          "</b><span>قصص كاملة</span></div>" +
         "</div>" +
         '<p class="tiny muted" style="margin:16px 0 8px">أوسمة صغيرة كل ما تتقدّم:</p>' + badgeRow() +
         '<p class="tiny muted" style="margin:14px 0 0">كل حاجة محفوظة على جهازك. مفيش حساب، ومفيش حاجة بتطلع من عندك.</p>' +
@@ -252,83 +307,86 @@
   }
 
   function viewLibrary() {
-    var cover =
+    var total = STORIES.reduce(function (a, x) { return a + x.words; }, 0);
+    var head =
       '<section class="card">' +
-        '<div class="book">' +
-          '<div class="book__cover"><img src="assets/amer.jpg" alt="غلاف">' +
-            '<div class="book__coverTxt"><span>' + D.story.level + " · " + D.story.year + "</span>" +
-            "<b>" + esc(D.story.titleAr) + "</b></div>" +
-          "</div>" +
-          "<div>" +
-            '<span class="eyebrow">قصتنا النهاردة</span>' +
-            '<h2 class="card__title" style="font-size:19px;margin-top:6px">' + esc(D.story.title) + "</h2>" +
-            '<p class="card__sub">' + esc(D.story.titleAr) + " — " + esc(D.story.authorAr) +
-            " · من مجموعة " + esc(D.story.collection) + " (" + D.story.year + ")</p>" +
-            '<div class="meta"><span class="tag tag--accent">' + D.story.level + "</span>" +
-              '<span class="tag">' + SEC.length + " أقسام</span>" +
-              '<span class="tag">' + D.totalWords.toLocaleString("en") + " كلمة</span>" +
-              '<span class="tag">101 كلمة مشروحة</span>' +
-              '<span class="tag tag--ok">' + readCount() + " مقروء</span></div>" +
-            '<p class="tiny muted">جريمة في بيت كبير: ست بتقول إن تلات حرامية دخلوا وقتلوا جوزها، ' +
-            "وهولمز مش مقتنع بكلمة منها. النص الإنجليزي زي ما كونان دويل كتبه بالظبط، ومعاه شرح عربي " +
-            "لكل كلمة صعبة وأسئلة خفيفة على كل قسم. متقلقش من الإنجليزي، إحنا معاك كلمة كلمة.</p>" +
-            '<div class="row" style="margin-top:12px">' +
-              '<a class="btn" href="#/read/1">ابدأ من القسم 1</a>' +
-              '<a class="btn btn--ghost" href="#/test">اختبار المستوى</a>' +
-            "</div>" +
-          "</div>" +
-        "</div>" +
+        '<div class="card__head"><div><span class="eyebrow">مكتبة القراءة</span>' +
+        '<h2 class="card__title" style="font-size:19px;margin-top:6px">' + STORIES.length +
+        " قصص، وكل واحدة بالإنجليزي وبشرح عربي</h2>" +
+        '<p class="card__sub">' + totalSections() + " قسم · " + total.toLocaleString("en") +
+        " كلمة إنجليزي · " + GLOSS.length + " كلمة مشروحة. ابدأ من اللي يعجبك، مفيش ترتيب إجباري.</p></div>" +
+        '<div class="spacer"></div>' + ring(pct(), "من المكتبة") + "</div>" +
+        '<div class="row"><a class="btn btn--ghost btn--sm" href="#/vocab">كلمات المكتبة</a>' +
+        '<a class="btn btn--ghost btn--sm" href="#/map">خريطتك</a></div>' +
       "</section>";
 
-    var list = SEC.map(function (s) {
-      var q = st.quiz[s.n];
-      var done = !!st.read[s.n];
-      var sub = s.words + " كلمة · " + s.minutes + " دقائق";
-      if (q) sub += " · اختبار: " + q.score + "/" + q.total + (q.passed ? " ✓" : " ✗");
-      return '<a class="chap" href="#/read/' + s.n + '">' +
-        '<span class="chap__n' + (done ? " is-done" : "") + '">' + (done ? icon("check") : s.n) + "</span>" +
-        '<span><span class="chap__t">' + s.n + ". " + esc(s.titleAr) + "</span><br>" +
-        '<span class="chap__s">' + esc(s.titleEn) + " · " + sub + "</span></span>" +
-        '<span class="chap__go">' + (q ? (q.passed ? "ناجح" : "أعد الاختبار") : "اقرأ") + "</span></a>";
+    function card(st) {
+      var r = storyRead(st), t = st.sections.length;
+      var p = Math.round((r / t) * 100);
+      var done = storyDone(st);
+      var firstUnread = null;
+      st.sections.forEach(function (x) { if (!firstUnread && !isRead(st.id, x.n)) firstUnread = x; });
+      var target = firstUnread || st.sections[0];
+      var next = "#/read/" + st.id + "/" + target.n;
+      return '<a class="chap" href="' + next + '" style="align-items:flex-start">' +
+        '<span class="chap__n' + (done ? " is-done" : "") + '" style="border-radius:14px;width:44px;height:44px">' +
+          (done ? "✓" : st.level) + "</span>" +
+        '<span style="min-width:0;flex:1">' +
+          '<span class="chap__t">' + esc(st.titleAr) + "</span><br>" +
+          '<span class="chap__s">' + esc(st.titleEn) + " · " + esc(st.authorAr || "") + " · " +
+          st.words + " كلمة · " + t + " قسم</span>" +
+          (p ? '<span style="display:block;max-width:180px;height:5px;border-radius:5px;background:rgba(42,33,24,.10);margin-top:8px">' +
+            '<span style="display:block;height:100%;width:' + p + '%;border-radius:5px;background:linear-gradient(90deg,var(--coral),var(--coral-2))"></span></span>' : "") +
+        "</span>" +
+        '<span class="chap__go">' + (done ? "خلصتها" : (r ? "كمّل" : "اقرأ")) + "</span></a>";
+    }
+
+    var levels = {};
+    STORIES.forEach(function (st) { (levels[st.level] = levels[st.level] || []).push(st); });
+    var body = Object.keys(levels).sort().map(function (lv) {
+      return '<section class="card" style="margin-top:14px">' +
+        '<div class="card__head"><h2 class="card__title">مستوى ' + lv + "</h2>" +
+        '<div class="spacer"></div><span class="tag">' + levels[lv].length + " قصص</span></div>" +
+        levels[lv].map(card).join("") + "</section>";
     }).join("");
 
-    return cover + '<section class="card" style="margin-top:14px"><div class="card__head">' +
-      '<h2 class="card__title">أقسام القصة</h2><div class="spacer"></div>' +
-      '<span class="tag">' + readCount() + "/" + SEC.length + "</span></div>" + list +
-      '<div class="row" style="margin-top:14px"><a class="btn btn--gold" href="#/test/exam">الامتحان النهائي — ٢٠ سؤال</a></div>' +
-      "</section>";
+    return head + body;
   }
 
-  function viewReader(n) {
-    var s = SEC.filter(function (x) { return x.n === n; })[0];
-    if (!s) return viewLibrary();
+  function viewReader(sid, n) {
+    var st_ = story(sid), s = section(sid, n);
     var body = s.paras.map(function (p) { return "<p>" + p + "</p>"; }).join("");
-    var prev = n > 1 ? "#/read/" + (n - 1) : "#/read";
-    var next = n < SEC.length ? "#/read/" + (n + 1) : "#/test/exam";
+    var idx = st_.sections.indexOf(s);
+    var prev = idx > 0 ? "#/read/" + sid + "/" + st_.sections[idx - 1].n : "#/read";
+    var next = idx + 1 < st_.sections.length ? "#/read/" + sid + "/" + st_.sections[idx + 1].n : "#/library-end";
+    var single = st_.sections.length === 1;
     return '<section class="card reader">' +
         '<div class="reader__top">' +
           '<a class="iconbtn" href="#/read" aria-label="رجوع">' + icon("back") + "</a>" +
-          '<div><span class="eyebrow">القسم ' + n + " من " + SEC.length + "</span>" +
-          '<h1>' + esc(s.titleAr) + "</h1>" +
+          '<div><span class="eyebrow">' + esc(st_.titleAr) +
+            (single ? " · مستوى " + st_.level : " · القسم " + s.n + " من " + st_.sections.length) + "</span>" +
+          '<h1>' + esc(single ? st_.titleAr : s.titleAr) + "</h1>" +
           '<p class="reader__ar">' + esc(s.titleEn) + " · " + s.words + " كلمة · " + s.minutes + " دقائق</p></div>" +
           '<span class="spacer"></span>' +
           '<span class="fsize"><button data-action="fs" data-d="-1" aria-label="خط أصغر">أ−</button>' +
           '<button data-action="fs" data-d="1" aria-label="خط أكبر">أ+</button></span>' +
-          (st.read[n] ? '<span class="tag tag--ok">خلصته ✓</span>' : "") +
+          (isRead(sid, n) ? '<span class="tag tag--ok">خلصته ✓</span>' : "") +
         "</div>" +
         '<div class="summary"><b>بالمختصر قبل ما تقرا</b><p>' + esc(s.summaryAr) + "</p></div>" +
+        (st_.moralAr ? '<p class="tiny muted" style="margin:8px 0 0">الدرس: ' + esc(st_.moralAr) + "</p>" : "") +
         '<div class="rbar"><span id="rbarfill"></span></div>' +
         '<div class="prose" id="prose">' + body + "</div>" +
         '<p class="tiny muted" style="margin-top:12px">الكلمات اللي تحتها خط متقطع دوس عليها يطلعلك معناها بالعربي. ' +
         "وخد وقتك، مفيش مؤقت.</p>" +
         '<div class="readfoot">' +
           '<a class="btn btn--ghost btn--sm" href="' + prev + '">اللي فات</a>' +
-          '<button class="btn btn--sm" data-action="mark-read" data-n="' + n + '">' +
-            (st.read[n] ? "خلصته ✓" : "خلصت القسم") + "</button>" +
-          '<a class="btn btn--gold btn--sm" href="#/quiz/' + n + '">اختبار خفيف</a>' +
+          '<button class="btn btn--sm" data-action="mark-read" data-sid="' + sid + '" data-n="' + n + '">' +
+            (isRead(sid, n) ? "خلصته ✓" : "خلصت القراءة") + "</button>" +
+          '<a class="btn btn--gold btn--sm" href="#/quiz/' + sid + "/" + n + '">اختبار خفيف</a>' +
           '<span class="spacer"></span>' +
-          '<a class="btn btn--ghost btn--sm" href="' + next + '">' +
-            (n < SEC.length ? "اللي بعده" : "الامتحان") + "</a>" +
+          (idx + 1 < st_.sections.length
+            ? '<a class="btn btn--ghost btn--sm" href="' + next + '">اللي بعده</a>'
+            : '<a class="btn btn--ghost btn--sm" href="#/read">قصة تانية</a>') +
         "</div>" +
       "</section>";
   }
@@ -336,19 +394,19 @@
   /* ---------------- quiz engine ---------------- */
   var quiz = null;
 
-  function startQuiz(n) {
-    var s = SEC.filter(function (x) { return x.n === n; })[0];
-    quiz = { n: n, qs: s.questions, i: 0, answers: [], done: false, title: s.titleAr };
+  function startQuiz(sid, n) {
+    var s = section(sid, n);
+    quiz = { sid: sid, n: n, qs: s.questions, i: 0, answers: [], done: false };
     render();
   }
 
-  function viewQuiz(n) {
-    if (!quiz || quiz.n !== n) {
-      var st0 = SEC.filter(function (x) { return x.n === n; })[0];
-      quiz = { n: n, qs: st0.questions, i: 0, answers: [], done: false, title: st0.titleAr };
+  function viewQuiz(sid, n) {
+    if (!quiz || quiz.sid !== sid || quiz.n !== n) {
+      var s0 = section(sid, n);
+      quiz = { sid: sid, n: n, qs: s0.questions, i: 0, answers: [], done: false };
     }
-    var s = SEC.filter(function (x) { return x.n === n; })[0];
-    if (quiz.done) return quizResult(s);
+    var st_ = story(sid), s = section(sid, n);
+    if (quiz.done) return quizResult(st_, s);
     var q = quiz.qs[quiz.i];
     var dots = quiz.qs.map(function (_, k) {
       var cls = "qdot";
@@ -369,13 +427,13 @@
         "ABCD"[k] + "</span><span>" + esc(o) + "</span></button>";
     }).join("");
     return '<section class="card">' +
-      '<div class="card__head"><a class="iconbtn" href="#/read/' + n + '" aria-label="رجوع">' + icon("back") + "</a>" +
+      '<div class="card__head"><a class="iconbtn" href="#/read/' + sid + "/" + n + '" aria-label="رجوع">' + icon("back") + "</a>" +
       '<div><h2 class="card__title">أسئلة سريعة: ' + esc(s.titleAr) + "</h2>" +
       '<p class="card__sub">سؤال ' + (quiz.i + 1) + " من " + quiz.qs.length + " · كله على بعضه دقيقة</p></div></div>" +
       '<div class="qbar">' + dots + "</div>" +
       '<p class="qtext">' + esc(q.q) + "</p>" +
       '<div class="opts">' + opts + "</div>" +
-      (answered ? '<div class="why"><b>' + (picked === q.correct ? "صح" : "قريب") + "</b> " +
+      (answered ? '<div class="why"><b>' + (picked === q.correct ? "صح 👏" : "قريب 🙂") + "</b> " +
         esc(q.why) + "</div>" +
         '<div class="row" style="margin-top:14px"><button class="btn" data-action="qnext">' +
         (quiz.i + 1 < quiz.qs.length ? "اللي بعده" : "شوف النتيجة") + "</button></div>" : "") +
@@ -388,33 +446,38 @@
       return '<div class="review__row' + (ok ? " is-ok" : "") + '">' +
         '<span class="review__k">' + (ok ? "✓" : "✗") + "</span>" +
         '<span class="review__b"><span class="review__q">' + esc(q.q) + "</span>" +
-        (ok ? "" : '<br><span class="review__a">الإجابة الصح: ' + esc(q.options[q.correct]) + "</span>") +
+        (ok ? "" : '<span class="review__a">الإجابة الصح: ' + esc(q.options[q.correct]) + "</span>") +
         "</span></div>";
     }).join("") + "</div>";
   }
 
-  function quizResult(s) {
+  function quizResult(st_, s) {
     var score = quiz.answers.filter(function (a, k) { return a === quiz.qs[k].correct; }).length;
     var total = quiz.qs.length;
     var passed = score / total >= PASS;
-    if (!st.quiz[s.n] || st.quiz[s.n].score < score) {
-      st.quiz[s.n] = { score: score, total: total, passed: passed, date: dstr() };
+    var sid = st_.id, n = s.n;
+    var cur = quizOf(sid, n);
+    if (!cur || cur.score < score) {
+      st.quiz[sid] = st.quiz[sid] || {};
+      st.quiz[sid][n] = { score: score, total: total, passed: passed, date: dstr() };
       save();
     }
-    var nextN = s.n < SEC.length ? s.n + 1 : null;
+    var idx = st_.sections.indexOf(s);
+    var nextS = idx + 1 < st_.sections.length ? st_.sections[idx + 1] : null;
     return '<section class="card">' +
       '<div class="cheer">' + icon(passed ? "spark" : "seed") + "</div>" +
       '<div class="score"><div class="score__num">' + score + "</div>" +
       '<div class="score__of">من ' + total + (passed ? " · نجحت" : " · محتاج ٧٠٪") + "</div></div>" +
       '<p class="tiny muted" style="text-align:center;margin:10px 0 18px">' +
-        (passed ? "تمام أوي. القسم ده بقى وراك، واللي بعده مستنيك." :
-          "مفيش مشكلة خالص، ده مش امتحان حياة. ارجع للقسم واقراه بالراحة وجرب تاني.") + "</p>" +
+        (passed ? (storyDone(st_) ? "القصة دي خلصت بالكامل. شهادتها جاهزة في صفحة الشهادات." :
+                    "تمام أوي. اللي بعده مستنيك.") :
+          "مفيش مشكلة خالص. ارجع للقسم واقراه بالراحة وجرب تاني.") + "</p>" +
       reviewList(quiz.qs, quiz.answers) +
       '<div class="row" style="justify-content:center;margin-top:16px">' +
-        '<a class="btn btn--ghost" href="#/read/' + s.n + '">نراجع القسم</a>' +
-        '<button class="btn" data-action="retry" data-n="' + s.n + '">أعيد الاختبار</button>' +
-        (nextN ? '<a class="btn btn--gold" href="#/read/' + nextN + '">القسم التالي</a>' :
-          '<a class="btn btn--gold" href="#/test/exam">الامتحان النهائي</a>') +
+        '<a class="btn btn--ghost" href="#/read/' + sid + "/" + n + '">نراجع القسم</a>' +
+        '<button class="btn" data-action="retry" data-sid="' + sid + '" data-n="' + n + '">أعيد الاختبار</button>' +
+        (nextS ? '<a class="btn btn--gold" href="#/read/' + sid + "/" + nextS.n + '">القسم اللي بعده</a>' :
+          '<a class="btn btn--gold" href="#/read">قصة تانية</a>') +
       "</div></section>";
   }
 
@@ -515,33 +578,43 @@
   /* ---------------- map ---------------- */
   function viewMap() {
     var nx = nextSection();
-    var stations = SEC.map(function (s) {
-      var done = !!st.read[s.n];
-      var q = st.quiz[s.n];
-      var cls = done ? "is-done" : (nx && nx.n === s.n ? "is-now" : "");
-      var sub = done ? "خلصته" : (nx && nx.n === s.n ? "مستنيك دلوقتي" : "لسه، بس قريب");
-      if (q) sub += " · اختبار " + q.score + "/" + q.total;
-      return '<a class="station" href="#/read/' + s.n + '">' +
-        '<span class="station__dot ' + cls + '"></span>' +
-        '<span><span class="station__t">' + s.n + ". " + esc(s.titleAr) + "</span><br>" +
-        '<span class="station__s">' + sub + "</span></span></a>";
+    var cards = STORIES.map(function (st) {
+      var r = storyRead(st), t = st.sections.length, done = storyDone(st);
+      var stations = st.sections.map(function (x) {
+        var q = quizOf(st.id, x.n);
+        var isNext = nx && nx.story.id === st.id && nx.s.n === x.n;
+        var cls = isRead(st.id, x.n) ? "is-done" : (isNext ? "is-now" : "");
+        var sub = isRead(st.id, x.n) ? "خلصته ✓" : (isNext ? "مستنيك دلوقتي" : "لسه");
+        if (q) sub += " · اختبار " + q.score + "/" + q.total;
+        return '<a class="station" href="#/read/' + st.id + "/" + x.n + '">' +
+          '<span class="station__dot ' + cls + '"></span>' +
+          '<span><span class="station__t">' + (t > 1 ? x.n + ". " : "") + esc(x.titleAr) + "</span><br>" +
+          '<span class="station__s">' + sub + "</span></span></a>";
+      }).join("");
+      return '<div class="card" style="margin-top:14px">' +
+        '<div class="card__head"><div><h2 class="card__title">' + esc(st.titleAr) + "</h2>" +
+        '<p class="card__sub">' + st.level + " · " + r + " من " + t + " أقسام" + (done ? " · خلصتها ✓" : "") + "</p></div>" +
+        '<div class="spacer"></div><span class="tag">' + Math.round((r / t) * 100) + "%</span></div>" +
+        stations + "</div>";
     }).join("");
-    var totalQuiz = Object.keys(st.quiz).reduce(function (a, k) { return a + st.quiz[k].score; }, 0);
-    var totalQ = Object.keys(st.quiz).reduce(function (a, k) { return a + st.quiz[k].total; }, 0);
+    var totalQuiz = 0, totalQ = 0;
+    STORIES.forEach(function (st) {
+      Object.keys(st.quiz || {}).length;
+      st.sections.forEach(function (x) {
+        var q = quizOf(st.id, x.n);
+        if (q) { totalQuiz += q.score; totalQ += q.total; }
+      });
+    });
     return '<section class="card">' +
-      '<div class="card__head"><div><h2 class="card__title">رحلتك في القصة</h2>' +
-      '<p class="card__sub">' + SEC.length + " محطات صغيرة. كل محطة بتقربك من الشهادة.</p></div>" +
-      '<div class="spacer"></div>' + ring(pct(), "من القصة") + "</div>" +
-      '<div class="stats" style="margin-bottom:14px">' +
-        '<div class="stat"><b>' + readCount() + "</b><span>أقسام مقروءة</span></div>" +
+      '<div class="card__head"><div><h2 class="card__title">رحلتك في المكتبة</h2>' +
+      '<p class="card__sub">' + STORIES.length + " قصص، " + totalSections() + " قسم. كل قسم بتخلصه بيقرّبك من شهادة القصة.</p></div>" +
+      '<div class="spacer"></div>' + ring(pct(), "من المكتبة") + "</div>" +
+      '<div class="stats" style="margin-bottom:6px">' +
+        '<div class="stat"><b>' + readCount() + "/" + totalSections() + "</b><span>أقسام خلّصتها</span></div>" +
         '<div class="stat"><b>' + quizPassed() + "</b><span>اختبارات ناجحة</span></div>" +
         '<div class="stat"><b>' + (totalQ ? Math.round((totalQuiz / totalQ) * 100) + "%" : "—") + "</b><span>متوسط الاختبارات</span></div>" +
         '<div class="stat"><b>' + st.streak.days + "</b><span>يوم ورا يوم</span></div>" +
-      "</div>" + stations +
-      (st.exam ? '<div class="why" style="margin-top:14px"><b>الامتحان النهائي:</b> ' +
-        st.exam.score + " من " + st.exam.total + " · " + (st.exam.passed ? "ناجح ✓" : "لسه محتاج تجربة") +
-        " · " + arDate(st.exam.date) + "</div>" : "") +
-      "</section>";
+      "</div></section>" + cards;
   }
 
   /* ---------------- tests ---------------- */
@@ -684,36 +757,51 @@
 
   /* ---------------- certificates ---------------- */
   function viewCerts() {
-    var e = st.exam;
-    if (!e || !e.passed) {
-      return '<section class="card"><h2 class="card__title">الشهادات</h2>' +
-        '<p class="card__sub">الشهادة بتطلع لما تنجح في الامتحان النهائي بنتيجة ٧٠٪ أو أكتر.</p>' +
-        '<div class="flash" style="margin-top:14px"><div class="flash__w">لسه مفيش شهادة… بس قربت</div>' +
-        '<div class="flash__en">الامتحان ٢٠ سؤال على القصة كلها. لما تنجح، الشهادة بتطلع باسمك ' +
-        "وتقدر تطبعها أو تحتفظ بيها في صورتك.</div></div>" +
-        '<div class="row" style="margin-top:14px"><a class="btn" href="#/test/exam">ابدأ الامتحان</a></div>' +
-        "</section>";
-    }
-    return '<section class="card noprint"><div class="card__head"><div>' +
-      '<h2 class="card__title">شهادتك</h2>' +
-      '<p class="card__sub">صادرة بعد النجاح في الامتحان النهائي.</p></div>' +
-      '<div class="spacer"></div><button class="btn btn--sm" data-action="print">اطبع / حفظ PDF</button></div></section>' +
-      '<section class="cert" style="margin-top:14px">' +
+    var done = STORIES.filter(storyDone);
+    var cards = done.map(function (st) {
+      var best = 0, tot = 0;
+      st.sections.forEach(function (x) { var q = quizOf(st.id, x.n); if (q) { best += q.score; tot += q.total; } });
+      return '<section class="cert" style="margin-top:14px">' +
         '<div class="cert__seal">AMER</div>' +
-        '<div class="cert__t">شهادة إتمام قراءة</div>' +
+        '<div class="cert__t">شهادة إتمام قصة</div>' +
         '<div class="cert__name">' + esc(NAME) + "</div>" +
-        '<p class="tiny muted" style="margin:2px 0 0">أتمّ قراءة القصة القصيرة</p>' +
-        '<h2 style="font-size:20px;margin:6px 0 0">' + esc(D.story.titleAr) + "</h2>" +
-        '<p class="tiny muted" style="margin:0">' + esc(D.story.title) + " — " + esc(D.story.authorAr) + "</p>" +
+        '<p class="tiny muted" style="margin:2px 0 0">أتمّ قراءة واختبارات</p>' +
+        '<h2 style="font-size:20px;margin:6px 0 0">' + esc(st.titleAr) + "</h2>" +
+        '<p class="tiny muted" style="margin:0">' + esc(st.titleEn) + " — " + esc(st.authorAr || "") + "</p>" +
         '<div class="cert__line"></div>' +
         '<div class="cert__grid">' +
-          "<div><b>" + e.score + "/" + e.total + "</b>نتيجة الامتحان</div>" +
-          "<div><b>" + D.story.level + "</b>مستوى النص</div>" +
-          "<div><b>" + arDate(e.date) + "</b>التاريخ</div>" +
-        "</div>" +
-        '<div class="cert__line"></div>' +
-        '<p class="tiny muted" style="margin:0">AMER Reading · قراءة واختبارات إنجليزي بالعربي</p>' +
-      "</section>";
+          "<div><b>" + best + "/" + tot + "</b>نتيجة الاختبارات</div>" +
+          "<div><b>" + st.level + "</b>المستوى</div>" +
+          "<div><b>" + arDate(dstr()) + "</b>التاريخ</div>" +
+        "</div></section>";
+    }).join("");
+
+    var exam = st.exam;
+    var examCard = exam && exam.passed
+      ? '<section class="cert" style="margin-top:14px">' +
+          '<div class="cert__seal">AMER</div>' +
+          '<div class="cert__t">شهادة الامتحان النهائي</div>' +
+          '<div class="cert__name">' + esc(NAME) + "</div>" +
+          '<p class="tiny muted" style="margin:2px 0 0">نجح في امتحان</p>' +
+          '<h2 style="font-size:20px;margin:6px 0 0">' + esc(D.story.titleAr) + "</h2>" +
+          '<div class="cert__line"></div>' +
+          '<div class="cert__grid"><div><b>' + exam.score + "/" + exam.total + "</b>النتيجة</div>" +
+          "<div><b>" + D.story.level + "</b>المستوى</div>" +
+          "<div><b>" + arDate(exam.date) + "</b>التاريخ</div></div></section>"
+      : "";
+
+    var empty = (!done.length && !examCard)
+      ? '<div class="flash" style="margin-top:14px"><div class="flash__w">لسه مفيش شهادة… بس قربت</div>' +
+        '<div class="flash__en">كل قصة تخلصها كل أقسامها واختباراتها بتطلعلك شهادة باسمها. ' +
+        "أقصر قصة في المكتبة ١٠٠ كلمة، يعني أول شهادة قريبة.</div></div>"
+      : "";
+
+    return '<section class="card noprint"><div class="card__head"><div>' +
+      '<h2 class="card__title">الشهادات</h2>' +
+      '<p class="card__sub">شهادة لكل قصة تخلصها، وشهادة للامتحان النهائي. كلها باسمك وتقدر تطبعها.</p></div>' +
+      '<div class="spacer"></div><button class="btn btn--sm" data-action="print">اطبع / حفظ PDF</button></div>' +
+      '<p class="tiny muted" style="margin:10px 0 0">' + done.length + " من " + STORIES.length + " قصص خلصتها.</p>" +
+      "</section>" + examCard + cards + empty;
   }
 
   function viewAbout() {
@@ -748,8 +836,16 @@
     var parts = h.split("/").filter(Boolean);
     var html = "";
     if (!parts.length) html = viewHome();
-    else if (parts[0] === "read") html = parts[1] ? viewReader(parseInt(parts[1], 10)) : viewLibrary();
-    else if (parts[0] === "quiz") html = viewQuiz(parseInt(parts[1], 10) || 1);
+    else if (parts[0] === "read") {
+      if (parts[1] && parts[2]) html = viewReader(parts[1], parseInt(parts[2], 10));
+      else if (parts[1] && /^[0-9]+$/.test(parts[1])) html = viewReader("abbey-grange", parseInt(parts[1], 10));
+      else html = viewLibrary();
+    }
+    else if (parts[0] === "quiz") {
+      var qsid = parts[1] && !/^[0-9]+$/.test(parts[1]) ? parts[1] : "abbey-grange";
+      var qn = parts[2] ? parseInt(parts[2], 10) : (parts[1] && /^[0-9]+$/.test(parts[1]) ? parseInt(parts[1], 10) : 1);
+      html = viewQuiz(qsid, qn);
+    }
     else if (parts[0] === "vocab") html = parts[1] === "quiz" ? viewVocabQuiz() : viewVocab();
     else if (parts[0] === "map") html = viewMap();
     else if (parts[0] === "test") {
@@ -767,7 +863,12 @@
   document.addEventListener("click", function (ev) {
     var gl = ev.target.closest(".gl");
     if (gl) {
-      var g = GLOSS[parseInt(gl.getAttribute("data-i"), 10)];
+      var g = null, wi = gl.getAttribute("data-w");
+      if (wi) {
+        for (var zi = 0; zi < GLOSS.length; zi++) if (GLOSS[zi].w === wi) { g = GLOSS[zi]; break; }
+      } else {
+        g = GLOSS[parseInt(gl.getAttribute("data-i"), 10)];
+      }
       if (g) openSheet(g);
       return;
     }
@@ -782,13 +883,16 @@
     }
     if (a === "mark-read") {
       var mn = parseInt(btn.getAttribute("data-n"), 10);
-      var first = !st.read[mn];
-      st.read[mn] = true;
+      var msid = btn.getAttribute("data-sid") || "abbey-grange";
+      var mst = story(msid);
+      var first = !isRead(msid, mn);
+      st.read[msid] = st.read[msid] || {};
+      st.read[msid][mn] = true;
       save(); render();
       if (first) {
-        var left = SEC.length - readCount();
-        toast(left ? "خلصت القسم " + mn + "، فاضل " + left + " وتبقى قرأت القصة كلها" :
-                     "خلّصت القصة كلها! جاهز للامتحان؟", "spark");
+        var left = mst.sections.length - storyRead(mst);
+        toast(left ? "خلصت قسم من «" + mst.titleAr + "»، فاضل " + left + " وتبقى خلّصتها" :
+                     "خلّصت «" + mst.titleAr + "» كلها. جاهز لشهادتها؟", "spark");
       }
       return;
     }
@@ -809,10 +913,13 @@
       quiz.done = true;
       var qs = quiz.answers.filter(function (x, k) { return x === quiz.qs[k].correct; }).length;
       render();
-      if (qs / quiz.qs.length >= PASS) toast("نجحت في أسئلة القسم " + quiz.n + ". شغل حلو", "spark");
+      if (qs / quiz.qs.length >= PASS) toast("نجحت في أسئلة «" + story(quiz.sid).titleAr + "». شغل حلو", "spark");
       return;
     }
-    if (a === "retry") { startQuiz(parseInt(btn.getAttribute("data-n"), 10)); return; }
+    if (a === "retry") {
+      startQuiz(btn.getAttribute("data-sid") || "abbey-grange", parseInt(btn.getAttribute("data-n"), 10));
+      return;
+    }
     if (a === "reveal") {
       var far = el("flash-ar"); if (far) far.style.display = "block"; return;
     }
