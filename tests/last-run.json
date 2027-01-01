@@ -90,6 +90,21 @@
   "detail": "[\"abbey-grange\", \"fox-and-crow\"]"
  },
  {
+  "check": "phonics lists its sounds",
+  "ok": true,
+  "detail": "12"
+ },
+ {
+  "check": "a word plays through the browser voice",
+  "ok": true,
+  "detail": "['think']"
+ },
+ {
+  "check": "the phonics drill marks the answer",
+  "ok": true,
+  "detail": ""
+ },
+ {
   "check": "reader text size control works",
   "ok": true,
   "detail": "18px -> 19px"
@@ -127,7 +142,7 @@
  {
   "check": "final exam draws 20 questions",
   "ok": true,
-  "detail": "سؤال 1 من 20 · من قسم 5"
+  "detail": "سؤال 1 من 20 · من قسم 4"
  },
  {
   "check": "final exam scores 20/20",
@@ -171,6 +186,11 @@
  },
  {
   "check": "nothing loads from outside the site",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "every route renders something",
   "ok": true,
   "detail": ""
  },

@@ -10,6 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "source", "pg108.txt")
 CONTENT = os.path.join(HERE, "content.json")
 AESOP = os.path.join(HERE, "content-aesop.json")
+PHONICS = os.path.join(HERE, "content-phonics.json")
 AESOP_TEXT = os.path.join(HERE, "source", "aesop-merged.json")
 OUT = os.path.join(HERE, "assets", "data.js")
 
@@ -176,6 +177,7 @@ def main():
         "sections": sections_out,
         "glossary": [{"w": g["w"], "ar": g["ar"], "en": g["en"]} for g in glossary],
         "placement": content["placement"],
+        "phonics": json.load(open(PHONICS, encoding="utf-8")) if os.path.exists(PHONICS) else {"sounds": []},
         "totalWords": sum(s["words"] for s in sections_out),
     }
 
@@ -186,6 +188,7 @@ def main():
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write(";\n")
 
+    print("phonics sounds:", len(data["phonics"]["sounds"]))
     print("stories:", len(stories), "| deck:", len(deck), "words")
     for st in stories:
         print("  %-22s %-8s %5d words %d section(s)" % (st["id"], st["level"], st["words"], len(st["sections"])))

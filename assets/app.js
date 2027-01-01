@@ -1,4 +1,4 @@
-/* AMER Reading — app logic. Vanilla JS, no build step, no network calls. */
+/* AMER Language Academy — app logic. Vanilla JS, no build step, no network calls. */
 (function () {
   "use strict";
 
@@ -215,8 +215,8 @@
       '<div class="topbar__in">' +
         '<a class="brand" href="#/">' +
           '<span class="brand__mark">A</span>' +
-          '<span class="brand__txt"><span class="brand__name">AMER Reading</span>' +
-          '<span class="brand__sub">قصص إنجليزي بالعربي</span></span>' +
+          '<span class="brand__txt"><span class="brand__name">AMER Language Academy</span>' +
+          '<span class="brand__sub">قراءة ومفردات ونطق</span></span>' +
         "</a>" +
         '<span class="chip chip--gold">' + icon("check") + st.streak.days + " يوم</span>" +
         '<span class="chip chip--level">' + D.story.level + "</span>" +
@@ -237,7 +237,7 @@
       esc(D.story.authorAr) + " · " + D.story.level + "</div>";
 
     el("foot").innerHTML =
-      '<span>AMER Reading — نسخة عربية لقراءة القصص الإنجليزية بالشرح والاختبارات.</span>' +
+      '<span>AMER Language Academy — منصة عامر كريم أحمد للإنجليزي بالعربي.</span>' +
       '<a href="#/about">عن الموقع والمصادر</a>' +
       '<span>النص الأصلي: ' + esc(D.story.source) + " (ملكية عامة)</span>";
   }
@@ -316,7 +316,8 @@
         '<p class="card__sub">' + totalSections() + " قسم · " + total.toLocaleString("en") +
         " كلمة إنجليزي · " + GLOSS.length + " كلمة مشروحة. ابدأ من اللي يعجبك، مفيش ترتيب إجباري.</p></div>" +
         '<div class="spacer"></div>' + ring(pct(), "من المكتبة") + "</div>" +
-        '<div class="row"><a class="btn btn--ghost btn--sm" href="#/vocab">كلمات المكتبة</a>' +
+        '<div class="row"><a class="btn btn--ghost btn--sm" href="#/phonics">دروس النطق</a>' +
+        '<a class="btn btn--ghost btn--sm" href="#/vocab">كلمات المكتبة</a>' +
         '<a class="btn btn--ghost btn--sm" href="#/map">خريطتك</a></div>' +
       "</section>";
 
@@ -617,6 +618,57 @@
       "</div></section>" + cards;
   }
 
+  /* ---------------- phonics ---------------- */
+  function say(word) {
+    try {
+      if (!window.speechSynthesis) return false;
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(word);
+      u.lang = "en-US";
+      u.rate = 0.85;
+      var v = null;
+      for (var i = 0; i < speechSynthesis.getVoices().length; i++) {
+        var vv = speechSynthesis.getVoices()[i];
+        if (/^en(-|_)/i.test(vv.lang)) { v = vv; break; }
+      }
+      if (v) u.voice = v;
+      speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function viewPhonics() {
+    var P = D.phonics || { sounds: [] };
+    var cards = P.sounds.map(function (s, i) {
+      var words = s.words.map(function (w) {
+        return '<button class="btn btn--ghost btn--sm" data-action="say" data-w="' + esc(w) + '">' +
+          '<span dir="ltr" style="font-weight:800">' + esc(w) + "</span> " + icon("today") + "</button>";
+      }).join(" ");
+      var opts = s.drill.options.map(function (o, k) {
+        return '<button class="opt" data-action="drill" data-i="' + i + '" data-k="' + k +
+          '" style="margin-bottom:8px"><span class="opt__k">' + "ABCD"[k] + "</span><span dir=\"ltr\">" +
+          esc(o) + "</span></button>";
+      }).join("");
+      return '<section class="card" style="margin-top:14px" data-drill="' + i + '">' +
+        '<div class="card__head"><div><span class="eyebrow">' + esc(s.name) + "</span>" +
+        '<h2 class="card__title" style="font-size:20px;margin-top:4px" dir="ltr">' + esc(s.sym) + "</h2></div></div>" +
+        '<p style="font-size:14px;line-height:1.95;margin:0 0 12px">' + esc(s.how) + "</p>" +
+        '<p class="tiny muted" style="margin:0 0 6px">اسمع الكلمات وكرّرها:</p>' +
+        '<div class="row" style="margin-bottom:14px">' + words + "</div>" +
+        '<p class="qtext" style="font-size:14px">' + esc(s.drill.q) + "</p>" +
+        opts +
+        '<div class="why" data-why="' + i + '" style="display:none"></div>' +
+        "</section>";
+    }).join("");
+    return '<section class="card">' +
+      '<span class="eyebrow">صوتيات</span>' +
+      '<h2 class="card__title" style="font-size:19px;margin-top:6px">' + P.sounds.length +
+      " صوت إنجليزي بيتعب المصريين</h2>" +
+      '<p class="card__sub">' + esc(P.intro) + "</p></div>" +
+      '<p class="tiny muted" style="margin:12px 0 0">الصوت بيتشغّل من المتصفح نفسه، مفيش أي تحميل ولا لينك بره الموقع.</p>' +
+      "</section>" + cards;
+  }
+
   /* ---------------- tests ---------------- */
   var exam = null, place = null;
 
@@ -807,9 +859,10 @@
   function viewAbout() {
     return '<section class="card">' +
         '<span class="eyebrow">عن الموقع</span>' +
-        '<h2 class="card__title" style="font-size:19px;margin-top:6px">AMER Reading</h2>' +
-        '<p class="card__sub">موقع قراءة إنجليزي بالعربي، معمول على نفس شكل وترتيب المواقع اللي بتعلّم ' +
-        "القراءة بالإنجليزي: مسار يومي، مكتبة، مفردات بمراجعة متباعدة، خريطة تقدّم، اختبارات وشهادات.</p>" +
+        '<h2 class="card__title" style="font-size:19px;margin-top:6px">AMER Language Academy</h2>' +
+        '<p class="card__sub">منصة إنجليزي بالعربي، كلها في مكان واحد: خطة يومية، مكتبة قصص متدرجة، ' +
+        "قاموس كلمات بمراجعة متباعدة، دروس نطق، خريطة تقدّم، اختبارات وشهادات. مفيش حسابات، ومفيش حاجة " +
+        "بتطلع من جهازك.</p>" +
         '<div class="book" style="margin-top:16px">' +
           '<div class="book__cover"><img src="assets/amer.jpg" alt="' + esc(NAME) + '">' +
             '<div class="book__coverTxt"><span>AMER</span><b>' + esc(NAME) + "</b></div></div>" +
@@ -818,8 +871,9 @@
           "الصورة شخصية، والاسم على الشهادة هو اسمي.</p>" +
           '<div class="meta"><span class="tag tag--accent">أسود</span><span class="tag">بوردو</span>' +
           '<span class="tag">أبيض لؤلؤي</span></div>' +
-          '<p class="tiny muted">النص الإنجليزي للقصة من Project Gutenberg (eBook #108) — ملكية عامة، ' +
-          "لأن كونان دويل مات سنة 1930 وحقوق أعماله انتهت. النص منسوخ زي ما هو، من غير أي تغيير في كلماته.</p>" +
+          '<p class="tiny muted">النصوص الإنجليزية من ملكية عامة: قصة شيرلوك هولمز من Project Gutenberg ' +
+          "(eBook #108)، وقصص إيسوب من ملفك اللي رفعته، وكلها منسوخة زي ما هي من غير تغيير في كلماتها. " +
+          "الشرح العربي والمفردات والأسئلة ودروس النطق والكود كله مكتوب من الصفر للمنصة دي.</p>" +
           '<p class="tiny muted">الشرح العربي، والأسئلة، والاختبارات، والكود كله مكتوبين من الصفر للموقع ده. ' +
           "مفيش أي كود أو محتوى منسوخ من أي موقع تاني.</p>" +
           '<p class="tiny muted">الموقع ثابت بالكامل: HTML و CSS و JavaScript بس. مفيش سيرفر، ولا قاعدة بيانات، ' +
@@ -848,6 +902,7 @@
     }
     else if (parts[0] === "vocab") html = parts[1] === "quiz" ? viewVocabQuiz() : viewVocab();
     else if (parts[0] === "map") html = viewMap();
+    else if (parts[0] === "phonics") html = viewPhonics();
     else if (parts[0] === "test") {
       if (parts[1] === "placement") html = viewPlacement();
       else if (parts[1] === "exam") html = viewExam();
@@ -918,6 +973,28 @@
     }
     if (a === "retry") {
       startQuiz(btn.getAttribute("data-sid") || "abbey-grange", parseInt(btn.getAttribute("data-n"), 10));
+      return;
+    }
+    if (a === "say") {
+      say(btn.getAttribute("data-w"));
+      return;
+    }
+    if (a === "drill") {
+      var di = btn.getAttribute("data-i"), dk = parseInt(btn.getAttribute("data-k"), 10);
+      var sd = (D.phonics.sounds[parseInt(di, 10)] || {}).drill;
+      var box = document.querySelector('[data-drill="' + di + '"]');
+      if (!sd || !box) return;
+      var opts2 = box.querySelectorAll('[data-action="drill"]');
+      for (var oi = 0; oi < opts2.length; oi++) {
+        opts2[oi].disabled = true;
+        var kk = parseInt(opts2[oi].getAttribute("data-k"), 10);
+        if (kk === sd.correct) opts2[oi].classList.add("is-ok");
+        else if (kk === dk) opts2[oi].classList.add("is-no");
+      }
+      var why = box.querySelector('[data-why="' + di + '"]');
+      why.style.display = "block";
+      why.innerHTML = "<b>" + (dk === sd.correct ? "صح 👏" : "قريب 🙂") + "</b> " + esc(sd.why);
+      if (dk === sd.correct) toast("صوت جديد اتقنته", "spark");
       return;
     }
     if (a === "reveal") {

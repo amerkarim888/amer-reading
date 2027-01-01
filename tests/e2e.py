@@ -54,6 +54,9 @@ def main():
         page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
         page.on("pageerror", lambda e: console_errors.append(str(e)))
         page.on("request", lambda r: requests.append(r.url))
+        ctx.add_init_script("window.__spoke=[]; const _s=window.speechSynthesis;"
+                            "if(_s){const orig=_s.speak.bind(_s);_s.speak=u=>{window.__spoke.push(u.text);"
+                            "try{orig(u)}catch(e){}};}")
 
         page.goto(base, wait_until="load")
         page.wait_for_timeout(600)
@@ -146,6 +149,23 @@ def main():
         saved = page.evaluate("JSON.parse(localStorage.getItem('amer-reading:v1'))")
         check("per-story progress is stored", "fox-and-crow" in saved["read"] and "fox-and-crow" in saved["quiz"],
               json.dumps(list(saved["read"].keys())))
+
+        # --- phonics
+        page.goto(base + "#/phonics", wait_until="load")
+        page.wait_for_timeout(500)
+        check("phonics lists its sounds", page.locator("[data-drill]").count() == 12,
+              str(page.locator("[data-drill]").count()))
+        page.click('[data-action="say"] >> nth=0')
+        page.wait_for_timeout(300)
+        check("a word plays through the browser voice",
+              page.evaluate("(window.__spoke || []).length") >= 1,
+              str(page.evaluate("(window.__spoke || [])")))
+        correct = page.evaluate("window.DATA.phonics.sounds[0].drill.correct")
+        page.click('[data-drill="0"] [data-action="drill"][data-k="%d"]' % correct)
+        page.wait_for_timeout(300)
+        check("the phonics drill marks the answer",
+              page.locator('[data-drill="0"] .opt.is-ok').count() == 1)
+        page.screenshot(path=os.path.join(SHOTS, "14-phonics.png"), full_page=True)
 
         # --- reading comfort controls
         page.goto(base + "#/read/2", wait_until="load")
@@ -267,6 +287,18 @@ def main():
         external = [u for u in requests
                     if not u.startswith(base) and not u.startswith("data:")]
         check("nothing loads from outside the site", len(external) == 0, "; ".join(external[:4]))
+
+        # --- no route is empty
+        routes = ["#/", "#/read", "#/read/abbey-grange/1", "#/read/fox-and-crow/1",
+                  "#/vocab", "#/vocab/quiz", "#/map", "#/test", "#/test/placement",
+                  "#/test/exam", "#/certs", "#/phonics", "#/about"]
+        empty = []
+        for r in routes:
+            page.goto(base + r, wait_until="load")
+            page.wait_for_timeout(250)
+            if len(page.inner_text("#view").strip()) < 40:
+                empty.append(r)
+        check("every route renders something", not empty, ", ".join(empty))
 
         check("no console errors", len(console_errors) == 0, "; ".join(console_errors[:3]))
 
