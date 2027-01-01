@@ -112,7 +112,7 @@
  {
   "check": "final exam draws 20 questions",
   "ok": true,
-  "detail": "سؤال 1 من 20 · من قسم 4"
+  "detail": "سؤال 1 من 20 · من قسم 8"
  },
  {
   "check": "final exam scores 20/20",
@@ -155,7 +155,7 @@
   "detail": ""
  },
  {
-  "check": "no requests to any other service",
+  "check": "nothing loads from outside the site",
   "ok": true,
   "detail": ""
  },

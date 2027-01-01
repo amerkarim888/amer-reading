@@ -245,9 +245,8 @@ def main():
 
         # --- no stray network calls
         external = [u for u in requests
-                    if not u.startswith(base) and "fonts.googleapis.com" not in u
-                    and "fonts.gstatic.com" not in u and not u.startswith("data:")]
-        check("no requests to any other service", len(external) == 0, "; ".join(external[:4]))
+                    if not u.startswith(base) and not u.startswith("data:")]
+        check("nothing loads from outside the site", len(external) == 0, "; ".join(external[:4]))
 
         check("no console errors", len(console_errors) == 0, "; ".join(console_errors[:3]))
 
