@@ -20,6 +20,11 @@
   "detail": ""
  },
  {
+  "check": "badges are shown",
+  "ok": true,
+  "detail": "8"
+ },
+ {
   "check": "library lists 8 chapters",
   "ok": true,
   "detail": "8"
@@ -50,9 +55,14 @@
   "detail": ""
  },
  {
+  "check": "a friendly toast rewards finishing a section",
+  "ok": true,
+  "detail": "خلصت القسم 1، فاضل 7 وتبقى قرأت القصة كلها"
+ },
+ {
   "check": "section quiz scores 5/5 when all answers are right",
   "ok": true,
-  "detail": "5 من 5 · ناجح ✓  تمام. القسم ده خلص.  راجع القسم أعد الاختبا"
+  "detail": "5 من 5 · نجحت  تمام أوي. القسم ده بقى وراك، واللي بعده مستني"
  },
  {
   "check": "quiz result is saved and passed",
@@ -61,6 +71,16 @@
  },
  {
   "check": "a wrong answer is marked wrong and explained",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "reader text size control works",
+  "ok": true,
+  "detail": "18px -> 19px"
+ },
+ {
+  "check": "reading progress bar exists",
   "ok": true,
   "detail": ""
  },
@@ -92,12 +112,12 @@
  {
   "check": "final exam draws 20 questions",
   "ok": true,
-  "detail": "سؤال 1 من 20 · من قسم 8"
+  "detail": "سؤال 1 من 20 · من قسم 3"
  },
  {
   "check": "final exam scores 20/20",
   "ok": true,
-  "detail": "20 من 20 · ناجح ✓  خلصت القصة والامتحان. شهادتك جا"
+  "detail": "20 من 20 · نجحت  خلصت القصة والامتحان. شهادتك جاهز"
  },
  {
   "check": "certificate carries his name",
@@ -112,7 +132,7 @@
  {
   "check": "progress survives a reload",
   "ok": true,
-  "detail": "أهلاً يا عامر مغامرة بيت آبي جرانج  آرثر كونان دويل · مستوى B1 · 8 أقسام · 9,125"
+  "detail": "أهلاً يا عامر قصة شيرلوك هولمز اللي طلبتها  «مغامرة بيت آبي جرانج» كاملة وبالإنج"
  },
  {
   "check": "progress map lists 8 stations",

@@ -64,7 +64,9 @@ def main():
               str(page.locator(".rail__item").count()))
         check("his photo is on the home page",
               page.locator("img.hero__photo").count() == 1)
-        check("plan shows today's reading", "خطة اليوم" in page.inner_text("#view"))
+        check("plan shows today's reading", "خطة النهاردة" in page.inner_text("#view"))
+        check("badges are shown", page.locator(".badge").count() == 8,
+              str(page.locator(".badge").count()))
         page.screenshot(path=os.path.join(SHOTS, "01-home.png"), full_page=True)
 
         # --- library
@@ -79,7 +81,7 @@ def main():
         page.wait_for_timeout(400)
         paras = page.locator(".prose p").count()
         check("section 1 renders paragraphs", paras > 10, "%d paragraphs" % paras)
-        check("Arabic summary is shown", "الشرح بالعربي" in page.inner_text("#view"))
+        check("Arabic summary is shown", "بالمختصر قبل ما تقرا" in page.inner_text("#view"))
         gloss = page.locator(".gl")
         n_gloss = gloss.count()
         check("glossed words are clickable", n_gloss >= 8, "%d glossed words" % n_gloss)
@@ -94,13 +96,16 @@ def main():
         page.click(".sheet__close")
         page.wait_for_timeout(200)
 
-        page.click("text=خلّصت القراءة")
+        page.click("[data-action=\"mark-read\"]")
         page.wait_for_timeout(300)
         check("marking a section read is recorded",
-              "مقروء" in page.inner_text("#view"))
+              "خلصته" in page.inner_text("#view"))
+        check("a friendly toast rewards finishing a section",
+              page.locator(".toast").count() == 1, page.inner_text(".toast") if page.locator(".toast").count() else "")
+        page.wait_for_timeout(300)
 
         # --- section quiz, answering correctly from the data
-        page.click("text=اختبر نفسك")
+        page.click("text=اختبار خفيف")
         page.wait_for_timeout(400)
         qs = page.evaluate("window.DATA.sections[0].questions.map(q => q.correct)")
         for i in range(len(qs)):
@@ -125,12 +130,22 @@ def main():
               page.locator(".opt.is-no").count() == 1 and page.locator(".why").count() == 1)
         page.screenshot(path=os.path.join(SHOTS, "05-quiz-wrong.png"), full_page=True)
 
+        # --- reading comfort controls
+        page.goto(base + "#/read/2", wait_until="load")
+        page.wait_for_timeout(400)
+        before = page.evaluate("getComputedStyle(document.querySelector('.prose')).fontSize")
+        page.click('[data-action="fs"][data-d="1"]')
+        page.wait_for_timeout(200)
+        after = page.evaluate("getComputedStyle(document.querySelector('.prose')).fontSize")
+        check("reader text size control works", before != after, before + " -> " + after)
+        check("reading progress bar exists", page.locator("#rbarfill").count() == 1)
+
         # --- vocabulary
         page.goto(base + "#/vocab", wait_until="load")
         page.wait_for_timeout(400)
         check("vocabulary card shows an English word", page.locator(".flash__w").count() == 1)
         before = page.evaluate("Object.keys(JSON.parse(localStorage.getItem('amer-reading:v1')).vocab).length")
-        page.click("text=اعرض المعنى")
+        page.click("text=إيه معناها؟")
         page.wait_for_timeout(200)
         check("Arabic meaning reveals", page.locator("#flash-ar").is_visible())
         page.click('[data-action="know"]')
