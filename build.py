@@ -101,9 +101,17 @@ def main():
     }]
 
     if os.path.exists(AESOP):
-        raw = {x["title"]: x["text"] for x in json.load(open(AESOP_TEXT, encoding="utf-8"))}
+        raw = {}
+        for x in json.load(open(AESOP_TEXT, encoding="utf-8")):
+            raw.setdefault(x["title"], x["text"])   # the PDF has duplicate titles; keep the first
         for st in json.load(open(AESOP, encoding="utf-8"))["stories"]:
             text = raw.get(st["sourceTitle"])
+            if text:
+                text = re.sub(r"^[.’”]+\s*", "", text.strip())
+                # a few stories ran into the next title on the same page
+                for marker in [" The Fox, the Cock, and the Dog "]:
+                    if marker in text:
+                        text = text.split(marker)[0].strip()
             if not text:
                 print("  !! no source text for", st["id"])
                 continue
@@ -121,7 +129,7 @@ def main():
                 out = esc(p)
                 hits = 0
                 for i, rx in pats:
-                    if hits >= 3 or i in used:
+                    if hits >= 4 or i in used:
                         continue
                     m = rx.search(out)
                     if not m:
@@ -143,9 +151,14 @@ def main():
                 }],
                 "glossary": gl,
             })
-            missing = [g["w"] for i, g in enumerate(gl) if i not in used]
-            if missing:
-                print("  glossary not in text (%s): %s" % (st["id"], ", ".join(missing)))
+            # keep only glosses whose word really appears in this story
+            keep = []
+            for i, g in enumerate(gl):
+                if re.search(r"(?<![\w-])" + re.escape(g["w"]) + r"(?:s|es|ed|d|ing)?(?![\w-])", text, re.I):
+                    keep.append(g)
+                else:
+                    print("  dropped gloss not in text (%s): %s" % (st["id"], g["w"]))
+            gl = keep
 
     deck, seen = [], set()
     for st in stories:

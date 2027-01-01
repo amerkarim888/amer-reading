@@ -11,30 +11,69 @@
       "questions": [
         {
           "q": "What did the Crow have in its beak?",
-          "options": ["A piece of bread", "A piece of cheese", "A worm", "A leaf"],
+          "options": [
+            "A piece of bread",
+            "A piece of cheese",
+            "A worm",
+            "A leaf"
+          ],
           "correct": 1,
           "why": "الجبن هو اللي كان في منقار الغراب، وهو اللي الثعلب كان عايزه."
         },
         {
           "q": "Why did the Crow open its beak?",
-          "options": ["To eat the cheese", "To fly away", "To sing for the Fox", "To call its friends"],
+          "options": [
+            "To eat the cheese",
+            "To fly away",
+            "To sing for the Fox",
+            "To call its friends"
+          ],
           "correct": 2,
           "why": "الثعلب طلب منه يغنّي بعد ما مدح صوته، والغراب فتح بقّه يغنّي فوقع الجبن."
         },
         {
           "q": "What does the story warn you about?",
-          "options": ["Birds that steal food", "People who flatter you to get something", "Eating too much cheese", "Singing in the morning"],
+          "options": [
+            "Birds that steal food",
+            "People who flatter you to get something",
+            "Eating too much cheese",
+            "Singing in the morning"
+          ],
           "correct": 1,
           "why": "الثعلب مدح الغراب كذب عشان يوقّع منه الجبن — ده التملّق."
         }
       ],
       "glossary": [
-        {"w": "beak", "ar": "منقار", "en": "the hard mouth of a bird"},
-        {"w": "branch", "ar": "فرع شجرة", "en": "a part of a tree that grows out from the trunk"},
-        {"w": "feathers", "ar": "ريش", "en": "the soft light things that cover a bird"},
-        {"w": "voice", "ar": "صوت", "en": "the sound you make when you speak or sing"},
-        {"w": "flatterers", "ar": "المتملّقون", "en": "people who praise you falsely to get something"},
-        {"w": "sly", "ar": "ماكر", "en": "clever in a secret, dishonest way"}
+        {
+          "w": "beak",
+          "ar": "منقار",
+          "en": "the hard mouth of a bird"
+        },
+        {
+          "w": "branch",
+          "ar": "فرع شجرة",
+          "en": "a part of a tree that grows out from the trunk"
+        },
+        {
+          "w": "feathers",
+          "ar": "ريش",
+          "en": "the soft light things that cover a bird"
+        },
+        {
+          "w": "voice",
+          "ar": "صوت",
+          "en": "the sound you make when you speak or sing"
+        },
+        {
+          "w": "flatterers",
+          "ar": "المتملّقون",
+          "en": "people who praise you falsely to get something"
+        },
+        {
+          "w": "glossy",
+          "ar": "لامع وناعم",
+          "en": "smooth and shiny"
+        }
       ]
     },
     {
@@ -48,29 +87,69 @@
       "questions": [
         {
           "q": "Who challenged whom to a race?",
-          "options": ["The Hare challenged the Tortoise", "The Tortoise challenged the Hare", "The Fox challenged both", "The farmer challenged the Hare"],
+          "options": [
+            "The Hare challenged the Tortoise",
+            "The Tortoise challenged the Hare",
+            "The Fox challenged both",
+            "The farmer challenged the Hare"
+          ],
           "correct": 1,
           "why": "السلحفاة هي اللي قبلت التحدي وطلبت السباق بعد ما الأرنب اتنمّر عليها."
         },
         {
           "q": "Why did the Hare lose?",
-          "options": ["It was too slow", "It took a wrong road", "It stopped to sleep, sure it had won", "It was injured"],
+          "options": [
+            "It was too slow",
+            "It took a wrong road",
+            "It stopped to sleep, sure it had won",
+            "It was injured"
+          ],
           "correct": 2,
           "why": "الأرنب نام في نص الطريق لأنه كان واثق إنه هيكسب، والسلحفاة عدّت وكمّلت."
         },
         {
           "q": "What is the lesson of the story?",
-          "options": ["Rabbits sleep a lot", "Steady effort beats careless speed", "Never race anyone", "Slow animals cannot win"],
+          "options": [
+            "Rabbits sleep a lot",
+            "Steady effort beats careless speed",
+            "Never race anyone",
+            "Slow animals cannot win"
+          ],
           "correct": 1,
           "why": "السلحفاة كسبت بالاستمرار، والأرنب خسر بالاستهتار."
         }
       ],
       "glossary": [
-        {"w": "hare", "ar": "أرنب بري", "en": "an animal like a rabbit but bigger"},
-        {"w": "tortoise", "ar": "سلحفاة برية", "en": "a slow animal with a hard shell"},
-        {"w": "race", "ar": "سباق", "en": "a competition to see who is fastest"},
-        {"w": "plodding", "ar": "سير ثقيل منتظم", "en": "walking slowly with heavy steps"},
-        {"w": "steady", "ar": "ثابت ومنتظم", "en": "regular and not stopping"}
+        {
+          "w": "hare",
+          "ar": "أرنب بري",
+          "en": "an animal like a rabbit but bigger"
+        },
+        {
+          "w": "tortoise",
+          "ar": "سلحفاة برية",
+          "en": "a slow animal with a hard shell"
+        },
+        {
+          "w": "race",
+          "ar": "سباق",
+          "en": "a competition to see who is fastest"
+        },
+        {
+          "w": "plodding",
+          "ar": "سير ثقيل منتظم",
+          "en": "walking slowly with heavy steps"
+        },
+        {
+          "w": "boasting",
+          "ar": "تفاخُر",
+          "en": "talking with too much pride about yourself"
+        },
+        {
+          "w": "nap",
+          "ar": "غفوة قصيرة",
+          "en": "a short sleep"
+        }
       ]
     },
     {
@@ -84,30 +163,69 @@
       "questions": [
         {
           "q": "What did the Lion do when he caught the Mouse?",
-          "options": ["He ate it", "He let it go", "He put it in a cage", "He gave it to the hunters"],
+          "options": [
+            "He ate it",
+            "He let it go",
+            "He put it in a cage",
+            "He gave it to the hunters"
+          ],
           "correct": 1,
           "why": "الأسد ضحك على الفأر وسابه يمشي، وده اللي أنقذه بعدين."
         },
         {
           "q": "How did the Mouse help the Lion later?",
-          "options": ["It brought food", "It bit through the ropes of the net", "It called other animals", "It found a doctor"],
+          "options": [
+            "It brought food",
+            "It bit through the ropes of the net",
+            "It called other animals",
+            "It found a doctor"
+          ],
           "correct": 1,
           "why": "الفأر قرض الحبال اللي كانت شابكة الأسد لحد ما فكّته."
         },
         {
           "q": "What is the story saying about kindness?",
-          "options": ["Kindness is a waste of time", "Small help can come back when you need it", "Only strong friends matter", "Animals cannot be kind"],
+          "options": [
+            "Kindness is a waste of time",
+            "Small help can come back when you need it",
+            "Only strong friends matter",
+            "Animals cannot be kind"
+          ],
           "correct": 1,
           "why": "المعروف اللي عمله الأسد رجعله من أصغر مخلوق."
         }
       ],
       "glossary": [
-        {"w": "paws", "ar": "أقدام الحيوان", "en": "the feet of an animal"},
-        {"w": "spare", "ar": "يعفو عن، يسيب", "en": "to let someone go without hurting them"},
-        {"w": "hunter", "ar": "صيّاد", "en": "a person who catches animals"},
-        {"w": "net", "ar": "شبكة", "en": "knotted rope used to catch things"},
-        {"w": "gnaw", "ar": "يقرض بأسنانه", "en": "to bite something again and again"},
-        {"w": "roar", "ar": "زئير", "en": "the loud cry of a lion"}
+        {
+          "w": "paw",
+          "ar": "كفّ الحيوان",
+          "en": "the foot of an animal"
+        },
+        {
+          "w": "forgive",
+          "ar": "يسامح",
+          "en": "to stop being angry with someone"
+        },
+        {
+          "w": "trap",
+          "ar": "فخّ",
+          "en": "a device that catches animals"
+        },
+        {
+          "w": "gnawed",
+          "ar": "قرض بأسنانه",
+          "en": "bit something again and again"
+        },
+        {
+          "w": "ropes",
+          "ar": "حبال",
+          "en": "thick strong cords"
+        },
+        {
+          "w": "tickled",
+          "ar": "أضحكه",
+          "en": "made someone laugh a little"
+        }
       ]
     },
     {
@@ -121,29 +239,69 @@
       "questions": [
         {
           "q": "What was the Ant doing in summer?",
-          "options": ["Singing", "Storing food for winter", "Sleeping", "Playing with the Grasshopper"],
+          "options": [
+            "Singing",
+            "Storing food for winter",
+            "Sleeping",
+            "Playing with the Grasshopper"
+          ],
           "correct": 1,
           "why": "النملة كانت بتجمع حبوب وتخزّنها للشتا."
         },
         {
           "q": "What did the Grasshopper do in summer?",
-          "options": ["He worked with the Ant", "He sang and laughed at the Ant", "He built a house", "He travelled"],
+          "options": [
+            "He worked with the Ant",
+            "He sang and laughed at the Ant",
+            "He built a house",
+            "He travelled"
+          ],
           "correct": 1,
           "why": "الجندب كان بيغنّي وبيضحك على النملة اللي بتشتغل."
         },
         {
           "q": "What happened to the Grasshopper in winter?",
-          "options": ["He found plenty of food", "He had nothing to eat and asked the Ant", "He moved to another country", "He helped the Ant"],
+          "options": [
+            "He found plenty of food",
+            "He had nothing to eat and asked the Ant",
+            "He moved to another country",
+            "He helped the Ant"
+          ],
           "correct": 1,
           "why": "في الشتا ملقاش أكل، فراح يطلب من النملة."
         }
       ],
       "glossary": [
-        {"w": "grasshopper", "ar": "جُندُب", "en": "a jumping insect that makes a loud sound"},
-        {"w": "harvest", "ar": "يحصد", "en": "to gather the crops"},
-        {"w": "store", "ar": "يخزّن", "en": "to keep something for later"},
-        {"w": "winter", "ar": "الشتا", "en": "the coldest season of the year"},
-        {"w": "starving", "ar": "جوعان جداً", "en": "very hungry"}
+        {
+          "w": "grasshopper",
+          "ar": "جُندُب",
+          "en": "a jumping insect that makes a loud sound"
+        },
+        {
+          "w": "winter",
+          "ar": "الشتا",
+          "en": "the coldest season of the year"
+        },
+        {
+          "w": "stores",
+          "ar": "مخزون",
+          "en": "supplies kept for later"
+        },
+        {
+          "w": "toil",
+          "ar": "كَدّ وتعب",
+          "en": "hard work"
+        },
+        {
+          "w": "chirping",
+          "ar": "زقزقة",
+          "en": "the short high sound an insect or bird makes"
+        },
+        {
+          "w": "hunger",
+          "ar": "جوع",
+          "en": "the feeling of needing food"
+        }
       ]
     },
     {
@@ -157,29 +315,69 @@
       "questions": [
         {
           "q": "Why could the Fox not eat the grapes?",
-          "options": ["They were sour", "They hung too high", "A bird took them", "He was not hungry"],
+          "options": [
+            "They were sour",
+            "They hung too high",
+            "A bird took them",
+            "He was not hungry"
+          ],
           "correct": 1,
           "why": "العنب كان عالي على الشجرة والثعلب ما قدرش يوصله."
         },
         {
           "q": "What did the Fox say as he walked away?",
-          "options": ["The grapes are delicious", "The grapes are sour and not worth eating", "He would come back with a ladder", "He was too tired"],
+          "options": [
+            "The grapes are delicious",
+            "The grapes are sour and not worth eating",
+            "He would come back with a ladder",
+            "He was too tired"
+          ],
           "correct": 1,
           "why": "قال إن العنب فجّ، مع إن السبب الحقيقي إنه ما قدرش يوصله."
         },
         {
           "q": "What does the story describe?",
-          "options": ["A clever way to get fruit", "Pretending something is bad because you cannot have it", "A hungry animal", "A farmer's garden"],
+          "options": [
+            "A clever way to get fruit",
+            "Pretending something is bad because you cannot have it",
+            "A hungry animal",
+            "A farmer's garden"
+          ],
           "correct": 1,
           "why": "ده اسمه «العنب الفجّ»: بنقلل من قيمة اللي فشلنا فيه."
         }
       ],
       "glossary": [
-        {"w": "grapes", "ar": "عنب", "en": "small round fruit that grows in bunches"},
-        {"w": "sour", "ar": "فجّ، حامض", "en": "having a sharp taste, not sweet"},
-        {"w": "hungry", "ar": "جعان", "en": "wanting food"},
-        {"w": "reach", "ar": "يوصل لـ", "en": "to stretch out and touch something"},
-        {"w": "worth", "ar": "يستاهل", "en": "good enough to have value"}
+        {
+          "w": "grapes",
+          "ar": "عنب",
+          "en": "small round fruit that grows in bunches"
+        },
+        {
+          "w": "sour",
+          "ar": "فجّ، حامض",
+          "en": "having a sharp taste, not sweet"
+        },
+        {
+          "w": "thirst",
+          "ar": "عطش",
+          "en": "the feeling of needing to drink"
+        },
+        {
+          "w": "orchard",
+          "ar": "بستان فاكهة",
+          "en": "a garden of fruit trees"
+        },
+        {
+          "w": "vine",
+          "ar": "شجرة عنب متسلقة",
+          "en": "a plant that grapes grow on"
+        },
+        {
+          "w": "despise",
+          "ar": "يحتقر",
+          "en": "to think something is worthless"
+        }
       ]
     },
     {
@@ -193,29 +391,69 @@
       "questions": [
         {
           "q": "What did the Wind and the Sun argue about?",
-          "options": ["Who was older", "Who was stronger", "Who could travel faster", "Who liked the traveller"],
+          "options": [
+            "Who was older",
+            "Who was stronger",
+            "Who could travel faster",
+            "Who liked the traveller"
+          ],
           "correct": 1,
           "why": "الاتنين اختلفوا مين فيهم الأقوى، وقرروا يجرّبوا."
         },
         {
           "q": "What happened when the Wind blew hard?",
-          "options": ["The man took off his coat", "The man held his coat tighter", "The man ran away", "The coat flew away"],
+          "options": [
+            "The man took off his coat",
+            "The man held his coat tighter",
+            "The man ran away",
+            "The coat flew away"
+          ],
           "correct": 1,
           "why": "كل ما الريح هبّت أقوى، المسافر شدّ المعطف عليه أكتر."
         },
         {
           "q": "How did the Sun win?",
-          "options": ["It blew harder than the Wind", "It made the man warm until he removed the coat", "It hid behind a cloud", "It asked the Wind to stop"],
+          "options": [
+            "It blew harder than the Wind",
+            "It made the man warm until he removed the coat",
+            "It hid behind a cloud",
+            "It asked the Wind to stop"
+          ],
           "correct": 1,
           "why": "الشمس دفّت على الراجل لحد ما قلع المعطف بنفسه."
         }
       ],
       "glossary": [
-        {"w": "wind", "ar": "ريح", "en": "air moving outside"},
-        {"w": "cloak", "ar": "عباءة، معطف", "en": "a loose coat without sleeves"},
-        {"w": "blew", "ar": "هبّت", "en": "moved air strongly (past of blow)"},
-        {"w": "gently", "ar": "بلطف", "en": "in a soft, careful way"},
-        {"w": "traveller", "ar": "مسافر", "en": "a person who is on a journey"}
+        {
+          "w": "wind",
+          "ar": "ريح",
+          "en": "air moving outside"
+        },
+        {
+          "w": "cloak",
+          "ar": "عباءة، معطف",
+          "en": "a loose coat without sleeves"
+        },
+        {
+          "w": "blew",
+          "ar": "هبّت",
+          "en": "moved air strongly"
+        },
+        {
+          "w": "traveller",
+          "ar": "مسافر",
+          "en": "a person who is on a journey"
+        },
+        {
+          "w": "disputing",
+          "ar": "يتجادلان",
+          "en": "arguing about something"
+        },
+        {
+          "w": "despair",
+          "ar": "يأس",
+          "en": "the feeling of having no hope"
+        }
       ]
     },
     {
@@ -229,29 +467,69 @@
       "questions": [
         {
           "q": "What was the Dog carrying?",
-          "options": ["A bone", "A piece of meat", "A fish", "A stick"],
+          "options": [
+            "A bone",
+            "A piece of meat",
+            "A fish",
+            "A stick"
+          ],
           "correct": 1,
           "why": "الكلب كان شايل قطعة لحم في بقّه."
         },
         {
           "q": "What did the Dog see in the water?",
-          "options": ["Another dog with a bigger piece", "A fish", "A bridge", "His owner"],
+          "options": [
+            "Another dog with a bigger piece",
+            "A fish",
+            "A bridge",
+            "His owner"
+          ],
           "correct": 0,
           "why": "اللي شافه كان صورته هو في المية، وظنّها كلب تاني بلحم أكبر."
         },
         {
           "q": "What did the Dog lose?",
-          "options": ["Nothing", "The meat he already had", "His collar", "His way home"],
+          "options": [
+            "Nothing",
+            "The meat he already had",
+            "His collar",
+            "His way home"
+          ],
           "correct": 1,
           "why": "لما فتح بقّه، اللحم وقع في المية وضاع."
         }
       ],
       "glossary": [
-        {"w": "shadow", "ar": "ظل", "en": "the dark shape made when something blocks light"},
-        {"w": "stream", "ar": "مجرى مية", "en": "a small river"},
-        {"w": "meat", "ar": "لحم", "en": "food from an animal"},
-        {"w": "greedy", "ar": "طمّاع", "en": "wanting more than you need"},
-        {"w": "snap", "ar": "يعضّ بسرعة", "en": "to bite quickly"}
+        {
+          "w": "shadow",
+          "ar": "ظل",
+          "en": "the dark shape made when something blocks light"
+        },
+        {
+          "w": "meat",
+          "ar": "لحم",
+          "en": "food from an animal"
+        },
+        {
+          "w": "snap",
+          "ar": "يعضّ بسرعة",
+          "en": "to bite quickly"
+        },
+        {
+          "w": "brook",
+          "ar": "مجرى مية صغير",
+          "en": "a small stream"
+        },
+        {
+          "w": "substance",
+          "ar": "الجوهر، الشيء الحقيقي",
+          "en": "the real thing, not its image"
+        },
+        {
+          "w": "grasp",
+          "ar": "يقبض على",
+          "en": "to try to take hold of something"
+        }
       ]
     },
     {
@@ -265,29 +543,69 @@
       "questions": [
         {
           "q": "What was the Crow's problem?",
-          "options": ["It could not fly", "The water in the pitcher was too low to reach", "The pitcher was broken", "Another bird chased it"],
+          "options": [
+            "It could not fly",
+            "The water in the pitcher was too low to reach",
+            "The pitcher was broken",
+            "Another bird chased it"
+          ],
           "correct": 1,
           "why": "المية كانت في قاع الإبريق والغراب ما قدرش يوصلها بمنقاره."
         },
         {
           "q": "How did the Crow get the water?",
-          "options": ["It broke the pitcher", "It dropped pebbles in until the water rose", "It waited for rain", "It called another bird"],
+          "options": [
+            "It broke the pitcher",
+            "It dropped pebbles in until the water rose",
+            "It waited for rain",
+            "It called another bird"
+          ],
           "correct": 1,
           "why": "رمى حصى صغيرة جوه الإبريق، فالمية طلعت لفوق."
         },
         {
           "q": "What is the lesson?",
-          "options": ["Water is hard to find", "Thinking solves what force cannot", "Birds are cleverer than people", "Never drink from a pitcher"],
+          "options": [
+            "Water is hard to find",
+            "Thinking solves what force cannot",
+            "Birds are cleverer than people",
+            "Never drink from a pitcher"
+          ],
           "correct": 1,
           "why": "الغراب استخدم عقله مش قوته، وده اللي حلّ المشكلة."
         }
       ],
       "glossary": [
-        {"w": "pitcher", "ar": "إبريق", "en": "a container for water with a handle"},
-        {"w": "pebbles", "ar": "حصى صغير", "en": "small stones"},
-        {"w": "thirsty", "ar": "عطشان", "en": "wanting to drink"},
-        {"w": "beak", "ar": "منقار", "en": "the hard mouth of a bird"},
-        {"w": "rose", "ar": "طلع لفوق", "en": "went up (past of rise)"}
+        {
+          "w": "pitcher",
+          "ar": "إبريق",
+          "en": "a container for water with a handle"
+        },
+        {
+          "w": "beak",
+          "ar": "منقار",
+          "en": "the hard mouth of a bird"
+        },
+        {
+          "w": "pebble",
+          "ar": "حصاة صغيرة",
+          "en": "a small stone"
+        },
+        {
+          "w": "thirst",
+          "ar": "عطش",
+          "en": "the feeling of needing to drink"
+        },
+        {
+          "w": "quench",
+          "ar": "يروي العطش",
+          "en": "to drink until you are not thirsty"
+        },
+        {
+          "w": "mount",
+          "ar": "يرتفع",
+          "en": "to rise up"
+        }
       ]
     },
     {
@@ -301,30 +619,69 @@
       "questions": [
         {
           "q": "Why did the mice call a meeting?",
-          "options": ["To choose a leader", "To find food", "Because the Cat was dangerous to them", "To move house"],
+          "options": [
+            "To choose a leader",
+            "To find food",
+            "Because the Cat was dangerous to them",
+            "To move house"
+          ],
           "correct": 2,
           "why": "القطة كانت بتصطادهم، فاتجمعوا يشوفوا حل."
         },
         {
           "q": "What was the clever plan?",
-          "options": ["To leave the house", "To hang a bell on the Cat's neck", "To fight the Cat", "To make friends with the Cat"],
+          "options": [
+            "To leave the house",
+            "To hang a bell on the Cat's neck",
+            "To fight the Cat",
+            "To make friends with the Cat"
+          ],
           "correct": 1,
           "why": "الفكرة كانت جرس في رقبة القطة عشان يسمعوا خطواتها قبل ما تفاجئهم."
         },
         {
           "q": "Why did the plan fail?",
-          "options": ["The bell was too big", "Nobody was willing to put the bell on the Cat", "The Cat heard them", "The bell was broken"],
+          "options": [
+            "The bell was too big",
+            "Nobody was willing to put the bell on the Cat",
+            "The Cat heard them",
+            "The bell was broken"
+          ],
           "correct": 1,
           "why": "لما سألوا مين هيعملها، مفيش فار تطوّع."
         }
       ],
       "glossary": [
-        {"w": "council", "ar": "اجتماع، مجلس", "en": "a meeting to decide something"},
-        {"w": "bell", "ar": "جرس", "en": "a metal object that makes a ringing sound"},
-        {"w": "enemy", "ar": "عدو", "en": "someone who wants to harm you"},
-        {"w": "creep", "ar": "يتسلّل", "en": "to move slowly and quietly"},
-        {"w": "volunteer", "ar": "يتطوّع", "en": "to offer to do something"},
-        {"w": "sensible", "ar": "معقول", "en": "showing good judgment"}
+        {
+          "w": "council",
+          "ar": "اجتماع، مجلس",
+          "en": "a meeting to decide something"
+        },
+        {
+          "w": "bell",
+          "ar": "جرس",
+          "en": "a metal object that makes a ringing sound"
+        },
+        {
+          "w": "enemy",
+          "ar": "عدو",
+          "en": "someone who wants to harm you"
+        },
+        {
+          "w": "sly",
+          "ar": "ماكر",
+          "en": "clever in a secret, dishonest way"
+        },
+        {
+          "w": "treacherous",
+          "ar": "غدّار",
+          "en": "dangerous while seeming safe"
+        },
+        {
+          "w": "proposal",
+          "ar": "اقتراح",
+          "en": "a plan offered for others to accept"
+        }
       ]
     },
     {
@@ -338,29 +695,69 @@
       "questions": [
         {
           "q": "What did the Goose give the farmer every day?",
-          "options": ["A golden egg", "A silver feather", "Milk", "Nothing"],
+          "options": [
+            "A golden egg",
+            "A silver feather",
+            "Milk",
+            "Nothing"
+          ],
           "correct": 0,
           "why": "الإوزة كانت بتبيض بيضة دهب كل يوم."
         },
         {
           "q": "What did the farmer do?",
-          "options": ["He sold the Goose", "He opened the Goose to get all the gold at once", "He gave the Goose away", "He built a bigger farm"],
+          "options": [
+            "He sold the Goose",
+            "He opened the Goose to get all the gold at once",
+            "He gave the Goose away",
+            "He built a bigger farm"
+          ],
           "correct": 1,
           "why": "فتح بطن الإوزة عشان ياخد الدهب كله مرة واحدة."
         },
         {
           "q": "What happened in the end?",
-          "options": ["He became rich", "He found a lot of gold", "He lost the Goose and the eggs", "The Goose gave two eggs"],
+          "options": [
+            "He became rich",
+            "He found a lot of gold",
+            "He lost the Goose and the eggs",
+            "The Goose gave two eggs"
+          ],
           "correct": 2,
           "why": "ملقاش دهب جوه، وماتت الإوزة، فخسر الاتنين."
         }
       ],
       "glossary": [
-        {"w": "goose", "ar": "إوزة", "en": "a large bird like a duck"},
-        {"w": "golden", "ar": "دهبي", "en": "made of gold, or gold in colour"},
-        {"w": "greedy", "ar": "طمّاع", "en": "wanting much more than you need"},
-        {"w": "fortune", "ar": "ثروة", "en": "a lot of money"},
-        {"w": "destroy", "ar": "يهدم، يخرّب", "en": "to ruin something completely"}
+        {
+          "w": "goose",
+          "ar": "إوزة",
+          "en": "a large bird like a duck"
+        },
+        {
+          "w": "gold",
+          "ar": "دهب",
+          "en": "a valuable yellow metal"
+        },
+        {
+          "w": "greedy",
+          "ar": "طمّاع",
+          "en": "wanting much more than you need"
+        },
+        {
+          "w": "nest",
+          "ar": "عشّ",
+          "en": "the home a bird builds"
+        },
+        {
+          "w": "glittering",
+          "ar": "لمّاع",
+          "en": "shining with small flashes of light"
+        },
+        {
+          "w": "greed",
+          "ar": "طمع",
+          "en": "a strong wish for more than you need"
+        }
       ]
     }
   ]

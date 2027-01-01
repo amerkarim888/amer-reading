@@ -1250,19 +1250,19 @@ window.DATA = {
    "level": "A2",
    "authorAr": "إيسوب",
    "moralAr": "اللي بيبالغ في مدحك غالباً عايز حاجة منك.",
-   "words": 145,
+   "words": 163,
    "sections": [
     {
      "n": 1,
      "titleEn": "The Fox and the Crow",
      "titleAr": "الثعلب والغراب",
      "summaryAr": "غراب لقي قطعة جبن وطار بيها على فرع شجرة. الثعلب شافها وعايز الجبن، فبدأ يمدح في صوت الغراب وجماله. الغراب اتبسط وفتح بقّه يغنّي، فوقع الجبن، والثعلب خده ومشي. الدرس: متصدّقش اللي بيتملّقك عشان ياخد منك حاجة.",
-     "words": 145,
+     "words": 163,
      "minutes": 1,
      "paras": [
       "A Fox once saw a Crow fly off with a piece of cheese in its <b class=\"gl\" data-w=\"beak\">beak</b> and settle on a <b class=\"gl\" data-w=\"branch\">branch</b> of a tree. ‘That’s for me, as I am a Fox,’ said Master Reynard, and he walked up to the foot of the tree. ‘Good-day, Mistress Crow,’",
-      "he cried. ‘How well you are looking today: how glossy your <b class=\"gl\" data-w=\"feathers\">feathers</b>; how bright your eye. I feel sure your <b class=\"gl\" data-w=\"voice\">voice</b> must surpass that of other birds, just as your figure does; let me hear but one song from you that I may greet you as the Queen of Birds.’ The Crow lifted up her head and began to caw her best, but the moment she opened her mouth the piece of cheese fell to the ground, only to be snapped up by Master Fox.",
-      "‘That will do,’ said he. ‘That was all I wanted. In exchange"
+      "he cried. ‘How well you are looking today: how <b class=\"gl\" data-w=\"glossy\">glossy</b> your <b class=\"gl\" data-w=\"feathers\">feathers</b>; how bright your eye. I feel sure your <b class=\"gl\" data-w=\"voice\">voice</b> must surpass that of other birds, just as your figure does; let me hear but one song from you that I may greet you as the Queen of Birds.’ The Crow lifted up her head and began to caw her best, but the moment she opened her mouth the piece of cheese fell to the ground, only to be snapped up by Master Fox.",
+      "‘That will do,’ said he. ‘That was all I wanted. In exchange for your cheese I will give you a piece of advice for the future .’Do not trust <b class=\"gl\" data-w=\"flatterers\">flatterers</b>.’"
      ],
      "questions": [
       {
@@ -1328,9 +1328,9 @@ window.DATA = {
      "en": "people who praise you falsely to get something"
     },
     {
-     "w": "sly",
-     "ar": "ماكر",
-     "en": "clever in a secret, dishonest way"
+     "w": "glossy",
+     "ar": "لامع وناعم",
+     "en": "smooth and shiny"
     }
    ]
   },
@@ -1341,19 +1341,20 @@ window.DATA = {
    "level": "A2",
    "authorAr": "إيسوب",
    "moralAr": "البطء الثابت بيكسب الغرور.",
-   "words": 136,
+   "words": 150,
    "sections": [
     {
      "n": 1,
      "titleEn": "The Hare and the Tortoise",
      "titleAr": "الأرنب والسلحفاة",
      "summaryAr": "أرنب بيتنمّر على سلحفاة بطيئة، فالسلحفاة تتحدّاه في سباق. الأرنب يجري بسرعة ويتنمّر، وبعدين ينام في نص الطريق واثق إنه كسب. السلحفاة تكمّل بالراحة وتوصل الأول. الدرس: البطيء المنتظم بيكسب المستعجل اللي بيستسلم.",
-     "words": 136,
+     "words": 150,
      "minutes": 1,
      "paras": [
-      "The <b class=\"gl\" data-w=\"hare\">Hare</b> was once boasting of his speed before the other animals. ‘I have never yet been beaten,’ said he, ‘when I put forth my full speed. I challenge any one here to <b class=\"gl\" data-w=\"race\">race</b> with me.’",
-      "The <b class=\"gl\" data-w=\"tortoise\">Tortoise</b> said quietly, ‘I accept your challenge.’ ‘That is a good joke,’ said the Hare; ‘I could dance round you all Tortoise. ‘Shall we race?’",
-      "So a course was fixed and a start was made. The Hare darted almost out of sight at once, but soon stopped and, to show his contempt for the Tortoise, lay down to have a nap. The Tortoise plodded on and plodded on, and when the Hare awoke from his nap, he saw the Tortoise just near the winning-post and could not run up in time to save the race. Then said the Tortoise:"
+      "The <b class=\"gl\" data-w=\"hare\">Hare</b> was once <b class=\"gl\" data-w=\"boasting\">boasting</b> of his speed before the other animals. ‘I have never yet been beaten,’ said he, ‘when I put forth my full speed. I challenge any one here to <b class=\"gl\" data-w=\"race\">race</b> with me.’",
+      "The <b class=\"gl\" data-w=\"tortoise\">Tortoise</b> said quietly, ‘I accept your challenge.’ ‘That is a good joke,’ said the Hare; ‘I could dance round you all the way.’ ‘Keep your boasting till you’ve beaten,’",
+      "answered the Tortoise. ‘Shall we race?’ So a course was fixed and a start was made. The Hare darted almost out of sight at once, but soon stopped and, to show his contempt for the Tortoise, lay down to have a <b class=\"gl\" data-w=\"nap\">nap</b>.",
+      "The Tortoise plodded on and plodded on, and when the Hare awoke from his nap, he saw the Tortoise just near the winning-post and could not run up in time to save the race. Then said the Tortoise: ‘<b class=\"gl\" data-w=\"plodding\">Plodding</b> wins the race.’"
      ],
      "questions": [
       {
@@ -1414,9 +1415,14 @@ window.DATA = {
      "en": "walking slowly with heavy steps"
     },
     {
-     "w": "steady",
-     "ar": "ثابت ومنتظم",
-     "en": "regular and not stopping"
+     "w": "boasting",
+     "ar": "تفاخُر",
+     "en": "talking with too much pride about yourself"
+    },
+    {
+     "w": "nap",
+     "ar": "غفوة قصيرة",
+     "en": "a short sleep"
     }
    ]
   },
@@ -1427,20 +1433,19 @@ window.DATA = {
    "level": "A2",
    "authorAr": "إيسوب",
    "moralAr": "مفيش حد صغير أوي إنه يساعدك.",
-   "words": 283,
+   "words": 184,
    "sections": [
     {
      "n": 1,
      "titleEn": "The Lion and the Mouse",
      "titleAr": "الأسد والفأر",
      "summaryAr": "أسد أمسك فأر صغير وسابه يعيش. بعد فترة، الأسد وقع في شبكة صيّادين، والفأر الصغير قرض الحبال وحرّره. الدرس: اللي بيعمله معروف مع حد صغير ممكن يرجعله في وقت محتاجه.",
-     "words": 283,
-     "minutes": 2,
+     "words": 184,
+     "minutes": 1,
      "paras": [
-      "Once when a Lion was asleep a little Mouse began running up and down upon him; this soon wakened the Lion, who placed his huge paw upon him, and opened his big jaws to swallow him. ‘Pardon, O King,’ cried the little Mouse: ‘forgive me this time, I shall never forget it: who knows but what I may be able to do you a turn some of these days?’ The Lion was so tickled at the idea of the Mouse being able to help him, that he lifted up his paw and let him go.",
-      "Some time after the Lion was caught in a trap, and the <b class=\"gl\" data-w=\"hunter\">hunters</b> who desired to carry him alive to the King, tied him to a tree while they went in search of a wagon to carry him on. Just then the little Mouse happened to pass by, and seeing the sad plight in which the Lion was, went up to him and soon <b class=\"gl\" data-w=\"gnaw\">gnawed</b> away the ropes that bound the King of the Beasts. about picking up their food. ‘Beware of that man,’",
-      "quote the Swallow. ‘Why, what is he doing?’ said the others. ‘That is hemp seed he is sowing; be careful to pick up every one of the seeds, or else you will repent it.’",
-      "The birds paid no heed to the Swallow’s words, and by and by the hemp grew up and was made into cord, and of the cords <b class=\"gl\" data-w=\"net\">nets</b> were made, and many a bird that had despised the Swallow’s advice was caught in nets made out of that very hemp. ‘What did I tell you?’ said the Swallow. Destroy the seed of evil, or it will grow up to your ruin."
+      "Once when a Lion was asleep a little Mouse began running up and down upon him; this soon wakened the Lion, who placed his huge <b class=\"gl\" data-w=\"paw\">paw</b> upon him, and opened his big jaws to swallow him. ‘Pardon, O King,’ cried the little Mouse: ‘<b class=\"gl\" data-w=\"forgive\">forgive</b> me this time, I shall never forget it: who knows but what I may be able to do you a turn some of these days?’ The Lion was so <b class=\"gl\" data-w=\"tickled\">tickled</b> at the idea of the Mouse being able to help him, that he lifted up his paw and let him go.",
+      "Some time after the Lion was caught in a <b class=\"gl\" data-w=\"trap\">trap</b>, and the hunters who desired to carry him alive to the King, tied him to a tree while they went in search of a wagon to carry him on. Just then the little Mouse happened to pass by, and seeing the sad plight in which the Lion was, went up to him and soon <b class=\"gl\" data-w=\"gnawed\">gnawed</b> away the <b class=\"gl\" data-w=\"ropes\">ropes</b> that bound the King of the Beasts. ‘Was I not right?’ said the little Mouse.",
+      "little friends may prove great friends."
      ],
      "questions": [
       {
@@ -1481,34 +1486,34 @@ window.DATA = {
    ],
    "glossary": [
     {
-     "w": "paws",
-     "ar": "أقدام الحيوان",
-     "en": "the feet of an animal"
+     "w": "paw",
+     "ar": "كفّ الحيوان",
+     "en": "the foot of an animal"
     },
     {
-     "w": "spare",
-     "ar": "يعفو عن، يسيب",
-     "en": "to let someone go without hurting them"
+     "w": "forgive",
+     "ar": "يسامح",
+     "en": "to stop being angry with someone"
     },
     {
-     "w": "hunter",
-     "ar": "صيّاد",
-     "en": "a person who catches animals"
+     "w": "trap",
+     "ar": "فخّ",
+     "en": "a device that catches animals"
     },
     {
-     "w": "net",
-     "ar": "شبكة",
-     "en": "knotted rope used to catch things"
+     "w": "gnawed",
+     "ar": "قرض بأسنانه",
+     "en": "bit something again and again"
     },
     {
-     "w": "gnaw",
-     "ar": "يقرض بأسنانه",
-     "en": "to bite something again and again"
+     "w": "ropes",
+     "ar": "حبال",
+     "en": "thick strong cords"
     },
     {
-     "w": "roar",
-     "ar": "زئير",
-     "en": "the loud cry of a lion"
+     "w": "tickled",
+     "ar": "أضحكه",
+     "en": "made someone laugh a little"
     }
    ]
   },
@@ -1519,18 +1524,19 @@ window.DATA = {
    "level": "A2",
    "authorAr": "إيسوب",
    "moralAr": "جهّز للوقت الصعب قبل ما يجي.",
-   "words": 132,
+   "words": 150,
    "sections": [
     {
      "n": 1,
      "titleEn": "The Ant and the Grasshopper",
      "titleAr": "النملة والجُندُب",
      "summaryAr": "في الصيف النملة بتجمع قوت الشتا، والجندب بيغنّي ويلعب ويضحك عليها. لما الشتا جه، الجندب ملقاش أكل وراح يستلف من النملة. الدرس: اللي بيخطط لبكرة بيرتاح، واللي بيضحك على التخطيط بيتعب.",
-     "words": 132,
+     "words": 150,
      "minutes": 1,
      "paras": [
-      "In a field one summer’s day a <b class=\"gl\" data-w=\"grasshopper\">Grasshopper</b> was hopping about, chirping and singing to its heart’s content. An Ant passed by, bearing along with great toil an ear of corn he was taking to the nest. ‘Why not come and chat with me,’ said the Grasshopper, ‘instead of toiling and moiling in that way?’ ‘I am helping to lay up food for the <b class=\"gl\" data-w=\"winter\">winter</b>,’",
-      "said the Ant, ‘and recommend you to do the same.’ ‘Why bother about winter?’ said the Grasshopper; we have got plenty of food at present.’ But the Ant went on its way and continued its toil. When the winter came the Grasshopper had no food and found itself dying of hunger, while it saw the ants distributing every day corn and grain from the <b class=\"gl\" data-w=\"store\">stores</b> they had"
+      "In a field one summer’s day a <b class=\"gl\" data-w=\"grasshopper\">Grasshopper</b> was hopping about, <b class=\"gl\" data-w=\"chirping\">chirping</b> and singing to its heart’s content. An Ant passed by, bearing along with great <b class=\"gl\" data-w=\"toil\">toil</b> an ear of corn he was taking to the nest. ‘Why not come and chat with me,’ said the Grasshopper, ‘instead of toiling and moiling in that way?’",
+      "‘I am helping to lay up food for the <b class=\"gl\" data-w=\"winter\">winter</b>,’ said the Ant, ‘and recommend you to do the same.’ ‘Why bother about winter?’ said the Grasshopper; we have got plenty of food at present.’",
+      "But the Ant went on its way and continued its toil. When the winter came the Grasshopper had no food and found itself dying of <b class=\"gl\" data-w=\"hunger\">hunger</b>, while it saw the ants distributing every day corn and grain from the <b class=\"gl\" data-w=\"stores\">stores</b> they had collected in the summer. Then the Grasshopper knew: It is best to prepare for the days of necessity."
      ],
      "questions": [
       {
@@ -1576,24 +1582,29 @@ window.DATA = {
      "en": "a jumping insect that makes a loud sound"
     },
     {
-     "w": "harvest",
-     "ar": "يحصد",
-     "en": "to gather the crops"
-    },
-    {
-     "w": "store",
-     "ar": "يخزّن",
-     "en": "to keep something for later"
-    },
-    {
      "w": "winter",
      "ar": "الشتا",
      "en": "the coldest season of the year"
     },
     {
-     "w": "starving",
-     "ar": "جوعان جداً",
-     "en": "very hungry"
+     "w": "stores",
+     "ar": "مخزون",
+     "en": "supplies kept for later"
+    },
+    {
+     "w": "toil",
+     "ar": "كَدّ وتعب",
+     "en": "hard work"
+    },
+    {
+     "w": "chirping",
+     "ar": "زقزقة",
+     "en": "the short high sound an insect or bird makes"
+    },
+    {
+     "w": "hunger",
+     "ar": "جوع",
+     "en": "the feeling of needing food"
     }
    ]
   },
@@ -1604,18 +1615,18 @@ window.DATA = {
    "level": "A2",
    "authorAr": "إيسوب",
    "moralAr": "اللي مش قادر توصله بتحقّره عشان متزعلش.",
-   "words": 100,
+   "words": 116,
    "sections": [
     {
      "n": 1,
      "titleEn": "The Fox and the Grapes",
      "titleAr": "الثعلب والعنب",
      "summaryAr": "ثعلب جعان شاف عنب عالي على شجرة وحاول يوصله كتير وما قدرش. في الآخر مشي وهو بيقول إن العنب لسه فجّ مش ناضج. الدرس: لما نفشل في حاجة بنحاول نقنع نفسنا إنها مش تستاهل.",
-     "words": 100,
+     "words": 116,
      "minutes": 1,
      "paras": [
-      "One hot summer’s day a Fox was strolling through an orchard till he came to a bunch of <b class=\"gl\" data-w=\"grapes\">Grapes</b> just ripening on a vine which had been trained over a lofty branch. ‘Just the thing to quench my thirst,’ quoth he.",
-      "Drawing back a few paces, he took a run and a jump, and just missed the bunch. Turning round again with a One, Two, Three, he jumped up, but with no greater success. Again and again he tried after the tempting morsel, but at last had to give it up, and walked away with his nose in the air,"
+      "One hot summer’s day a Fox was strolling through an <b class=\"gl\" data-w=\"orchard\">orchard</b> till he came to a bunch of <b class=\"gl\" data-w=\"grapes\">Grapes</b> just ripening on a <b class=\"gl\" data-w=\"vine\">vine</b> which had been trained over a lofty branch. ‘Just the thing to quench my <b class=\"gl\" data-w=\"thirst\">thirst</b>,’ quoth he. Drawing back a few paces, he took a run and a jump, and just missed the bunch.",
+      "Turning round again with a One, Two, Three, he jumped up, but with no greater success. Again and again he tried after the tempting morsel, but at last had to give it up, and walked away with his nose in the air, saying: ‘I am sure they are <b class=\"gl\" data-w=\"sour\">sour</b>.’ It is easy to <b class=\"gl\" data-w=\"despise\">despise</b> what you cannot get."
      ],
      "questions": [
       {
@@ -1666,19 +1677,24 @@ window.DATA = {
      "en": "having a sharp taste, not sweet"
     },
     {
-     "w": "hungry",
-     "ar": "جعان",
-     "en": "wanting food"
+     "w": "thirst",
+     "ar": "عطش",
+     "en": "the feeling of needing to drink"
     },
     {
-     "w": "reach",
-     "ar": "يوصل لـ",
-     "en": "to stretch out and touch something"
+     "w": "orchard",
+     "ar": "بستان فاكهة",
+     "en": "a garden of fruit trees"
     },
     {
-     "w": "worth",
-     "ar": "يستاهل",
-     "en": "good enough to have value"
+     "w": "vine",
+     "ar": "شجرة عنب متسلقة",
+     "en": "a plant that grapes grow on"
+    },
+    {
+     "w": "despise",
+     "ar": "يحتقر",
+     "en": "to think something is worthless"
     }
    ]
   },
@@ -1689,18 +1705,18 @@ window.DATA = {
    "level": "A2",
    "authorAr": "إيسوب",
    "moralAr": "اللطف بيوصل أكتر من القوة.",
-   "words": 100,
+   "words": 131,
    "sections": [
     {
      "n": 1,
      "titleEn": "The Wind and the Sun",
      "titleAr": "الريح والشمس",
      "summaryAr": "الريح والشمس اختلفوا مين أقوى، وقرروا يجربوا على مسافر لابس معطف: مين يقدر يخلّيه يقلع. الريح هبّت بقوة والراجل شدّ المعطف أكتر، والشمس طلعت دفّت فالراجل قلعه لوحده. الدرس: اللين بيعمل أكتر من العنف.",
-     "words": 100,
+     "words": 131,
      "minutes": 1,
      "paras": [
-      "The <b class=\"gl\" data-w=\"wind\">Wind</b> and the Sun were disputing which was the stronger. Suddenly they saw a <b class=\"gl\" data-w=\"traveller\">traveller</b> coming down the road, and the Sun said: ‘I see a way to decide our dispute. Whichever of us can cause that traveller to take off his <b class=\"gl\" data-w=\"cloak\">cloak</b> shall be regarded as the stronger.",
-      "You begin.’ So the Sun retired behind a cloud, and the Wind began to blow as hard as it could upon the traveller. But the harder he <b class=\"gl\" data-w=\"blew\">blew</b> the more closely did the traveller wrap his cloak round him, till at last the Wind had to give up in despair."
+      "The <b class=\"gl\" data-w=\"wind\">Wind</b> and the Sun were <b class=\"gl\" data-w=\"disputing\">disputing</b> which was the stronger. Suddenly they saw a <b class=\"gl\" data-w=\"traveller\">traveller</b> coming down the road, and the Sun said: ‘I see a way to decide our dispute. Whichever of us can cause that traveller to take off his <b class=\"gl\" data-w=\"cloak\">cloak</b> shall be regarded as the stronger. You begin.’",
+      "So the Sun retired behind a cloud, and the Wind began to blow as hard as it could upon the traveller. But the harder he <b class=\"gl\" data-w=\"blew\">blew</b> the more closely did the traveller wrap his cloak round him, till at last the Wind had to give up in <b class=\"gl\" data-w=\"despair\">despair</b>. Then the Sun came out and shone in all his glory upon the traveller, who soon found it too hot to walk with his cloak on. Kindness effects more than severity."
      ],
      "questions": [
       {
@@ -1753,17 +1769,22 @@ window.DATA = {
     {
      "w": "blew",
      "ar": "هبّت",
-     "en": "moved air strongly (past of blow)"
-    },
-    {
-     "w": "gently",
-     "ar": "بلطف",
-     "en": "in a soft, careful way"
+     "en": "moved air strongly"
     },
     {
      "w": "traveller",
      "ar": "مسافر",
      "en": "a person who is on a journey"
+    },
+    {
+     "w": "disputing",
+     "ar": "يتجادلان",
+     "en": "arguing about something"
+    },
+    {
+     "w": "despair",
+     "ar": "يأس",
+     "en": "the feeling of having no hope"
     }
    ]
   },
@@ -1784,8 +1805,8 @@ window.DATA = {
      "words": 118,
      "minutes": 1,
      "paras": [
-      "It happened that a Dog had got a piece of <b class=\"gl\" data-w=\"meat\">meat</b> and was carrying it home in his mouth to eat it in peace. Now on his way home he had to cross a plank lying across a running brook. As he crossed, he looked down and saw his own <b class=\"gl\" data-w=\"shadow\">shadow</b> reflected in the water beneath.",
-      "Thinking it was another dog with another piece of meat, he made up his mind to have that also. So he made a <b class=\"gl\" data-w=\"snap\">snap</b> at the shadow in the water, but as he opened his mouth the piece of meat fell out, dropped into the water and was never seen more. Beware lest you lose the substance by grasping at the shadow."
+      "It happened that a Dog had got a piece of <b class=\"gl\" data-w=\"meat\">meat</b> and was carrying it home in his mouth to eat it in peace. Now on his way home he had to cross a plank lying across a running <b class=\"gl\" data-w=\"brook\">brook</b>. As he crossed, he looked down and saw his own <b class=\"gl\" data-w=\"shadow\">shadow</b> reflected in the water beneath.",
+      "Thinking it was another dog with another piece of meat, he made up his mind to have that also. So he made a <b class=\"gl\" data-w=\"snap\">snap</b> at the shadow in the water, but as he opened his mouth the piece of meat fell out, dropped into the water and was never seen more. Beware lest you lose the <b class=\"gl\" data-w=\"substance\">substance</b> by <b class=\"gl\" data-w=\"grasp\">grasping</b> at the shadow."
      ],
      "questions": [
       {
@@ -1831,24 +1852,29 @@ window.DATA = {
      "en": "the dark shape made when something blocks light"
     },
     {
-     "w": "stream",
-     "ar": "مجرى مية",
-     "en": "a small river"
-    },
-    {
      "w": "meat",
      "ar": "لحم",
      "en": "food from an animal"
     },
     {
-     "w": "greedy",
-     "ar": "طمّاع",
-     "en": "wanting more than you need"
-    },
-    {
      "w": "snap",
      "ar": "يعضّ بسرعة",
      "en": "to bite quickly"
+    },
+    {
+     "w": "brook",
+     "ar": "مجرى مية صغير",
+     "en": "a small stream"
+    },
+    {
+     "w": "substance",
+     "ar": "الجوهر، الشيء الحقيقي",
+     "en": "the real thing, not its image"
+    },
+    {
+     "w": "grasp",
+     "ar": "يقبض على",
+     "en": "to try to take hold of something"
     }
    ]
   },
@@ -1859,19 +1885,18 @@ window.DATA = {
    "level": "A2",
    "authorAr": "إيسوب",
    "moralAr": "لو الطريق المباشر مقفول، فكّر في طريق تاني.",
-   "words": 101,
+   "words": 176,
    "sections": [
     {
      "n": 1,
      "titleEn": "The Crow and the Pitcher",
      "titleAr": "الغراب والإبريق",
      "summaryAr": "غراب عطشان لقي إبريق فيه مية قليلة في القاع وما قدرش يوصلها بمنقاره. فكر، وبدأ يرمي حصى صغيرة في الإبريق، والمية طلعت لفوق لحد ما شرب. الدرس: العقل والصبر بيحلّوا اللي القوة مش بتحله.",
-     "words": 101,
+     "words": 176,
      "minutes": 1,
      "paras": [
-      "A CROW perishing with thirst saw a <b class=\"gl\" data-w=\"pitcher\">pitcher</b>, and hoping to find water, flew to it with delight. When he reached it, he discovered to his grief that it contained so little water that he could not possibly get at it.",
-      "He tried everything he could think of to reach the water, but all his efforts were in vain. At last he collected as many stones as he could carry and dropped them one by one with his <b class=\"gl\" data-w=\"beak\">beak</b> into the pitcher, until he brought the water within his reach and thus saved his life.",
-      "Necessity is the mother of invention."
+      "A Crow, half-dead with <b class=\"gl\" data-w=\"thirst\">thirst</b>, came upon a <b class=\"gl\" data-w=\"pitcher\">Pitcher</b> which had once been full of water; but when the Crow put its <b class=\"gl\" data-w=\"beak\">beak</b> into the mouth of the Pitcher he found that only very little water was left in it, and that he could not reach far enough down to get at it. He tried, and he tried, but at last had to give up in despair. Then a thought came to him, and he took a <b class=\"gl\" data-w=\"pebble\">pebble</b> and dropped it into the Pitcher. Then he took another pebble and dropped it into the Pitcher. Then he took another pebble and dropped that into the Pitcher.",
+      "Then he took another pebble and dropped that into the Pitcher. Then he took another pebble and dropped that into the Pitcher. Then he took another pebble and dropped that into the Pitcher. At last, at last, he saw the water <b class=\"gl\" data-w=\"mount\">mount</b> up near him, and after casting in a few more pebbles he was able to <b class=\"gl\" data-w=\"quench\">quench</b> his thirst and save his life. Little by little does the trick."
      ],
      "questions": [
       {
@@ -1917,24 +1942,29 @@ window.DATA = {
      "en": "a container for water with a handle"
     },
     {
-     "w": "pebbles",
-     "ar": "حصى صغير",
-     "en": "small stones"
-    },
-    {
-     "w": "thirsty",
-     "ar": "عطشان",
-     "en": "wanting to drink"
-    },
-    {
      "w": "beak",
      "ar": "منقار",
      "en": "the hard mouth of a bird"
     },
     {
-     "w": "rose",
-     "ar": "طلع لفوق",
-     "en": "went up (past of rise)"
+     "w": "pebble",
+     "ar": "حصاة صغيرة",
+     "en": "a small stone"
+    },
+    {
+     "w": "thirst",
+     "ar": "عطش",
+     "en": "the feeling of needing to drink"
+    },
+    {
+     "w": "quench",
+     "ar": "يروي العطش",
+     "en": "to drink until you are not thirsty"
+    },
+    {
+     "w": "mount",
+     "ar": "يرتفع",
+     "en": "to rise up"
     }
    ]
   },
@@ -1955,8 +1985,8 @@ window.DATA = {
      "words": 181,
      "minutes": 1,
      "paras": [
-      "Long ago, the mice had a general <b class=\"gl\" data-w=\"council\">council</b> to consider what measures they could take to outwit their common <b class=\"gl\" data-w=\"enemy\">enemy</b>, the Cat. Some said this, and some said that; but at last a young mouse got up and said he had a proposal to make, which he thought would meet the case. ‘You will all agree,’ said he, ‘that our chief danger consists in the sly and treacherous manner in which the enemy approaches us. Now, if we could receive some signal of her approach, we could easily escape from her.",
-      "I venture, therefore, to propose that a small <b class=\"gl\" data-w=\"bell\">bell</b> be procured, and attached by a ribbon round the neck of the Cat. By this means we should always know when she was about, and could easily retire while she was in the neighbourhood.’ This proposal met with general applause, until an old mouse got up and said: ‘That is all very well, but who is to bell the Cat?’ The mice looked at one another and nobody spoke. Then the old mouse said: ‘It is easy to propose impossible remedies.’"
+      "Long ago, the mice had a general <b class=\"gl\" data-w=\"council\">council</b> to consider what measures they could take to outwit their common <b class=\"gl\" data-w=\"enemy\">enemy</b>, the Cat. Some said this, and some said that; but at last a young mouse got up and said he had a proposal to make, which he thought would meet the case. ‘You will all agree,’ said he, ‘that our chief danger consists in the <b class=\"gl\" data-w=\"sly\">sly</b> and <b class=\"gl\" data-w=\"treacherous\">treacherous</b> manner in which the enemy approaches us. Now, if we could receive some signal of her approach, we could easily escape from her.",
+      "I venture, therefore, to propose that a small <b class=\"gl\" data-w=\"bell\">bell</b> be procured, and attached by a ribbon round the neck of the Cat. By this means we should always know when she was about, and could easily retire while she was in the neighbourhood.’ This <b class=\"gl\" data-w=\"proposal\">proposal</b> met with general applause, until an old mouse got up and said: ‘That is all very well, but who is to bell the Cat?’ The mice looked at one another and nobody spoke. Then the old mouse said: ‘It is easy to propose impossible remedies.’"
      ],
      "questions": [
       {
@@ -2012,19 +2042,19 @@ window.DATA = {
      "en": "someone who wants to harm you"
     },
     {
-     "w": "creep",
-     "ar": "يتسلّل",
-     "en": "to move slowly and quietly"
+     "w": "sly",
+     "ar": "ماكر",
+     "en": "clever in a secret, dishonest way"
     },
     {
-     "w": "volunteer",
-     "ar": "يتطوّع",
-     "en": "to offer to do something"
+     "w": "treacherous",
+     "ar": "غدّار",
+     "en": "dangerous while seeming safe"
     },
     {
-     "w": "sensible",
-     "ar": "معقول",
-     "en": "showing good judgment"
+     "w": "proposal",
+     "ar": "اقتراح",
+     "en": "a plan offered for others to accept"
     }
    ]
   },
@@ -2045,8 +2075,8 @@ window.DATA = {
      "words": 120,
      "minutes": 1,
      "paras": [
-      "One day a countryman going to the nest of his <b class=\"gl\" data-w=\"goose\">Goose</b> found there an egg all yellow and glittering. When he took it up it was as heavy as lead and he was going to throw it away, because he thought a trick had been played upon him. But he took it home on second thoughts, and soon found to his delight that it was an egg of pure gold.",
-      "Every morning the same thing occurred, and he soon became rich by selling his eggs. As he grew rich he grew <b class=\"gl\" data-w=\"greedy\">greedy</b>; and thinking to get at once all the gold the Goose could give, he killed it and opened it only to find nothing. Greed oft o’er reaches itself."
+      "One day a countryman going to the <b class=\"gl\" data-w=\"nest\">nest</b> of his <b class=\"gl\" data-w=\"goose\">Goose</b> found there an egg all yellow and <b class=\"gl\" data-w=\"glittering\">glittering</b>. When he took it up it was as heavy as lead and he was going to throw it away, because he thought a trick had been played upon him. But he took it home on second thoughts, and soon found to his delight that it was an egg of pure <b class=\"gl\" data-w=\"gold\">gold</b>.",
+      "Every morning the same thing occurred, and he soon became rich by selling his eggs. As he grew rich he grew <b class=\"gl\" data-w=\"greedy\">greedy</b>; and thinking to get at once all the gold the Goose could give, he killed it and opened it only to find nothing. <b class=\"gl\" data-w=\"greed\">Greed</b> oft o’er reaches itself."
      ],
      "questions": [
       {
@@ -2092,9 +2122,9 @@ window.DATA = {
      "en": "a large bird like a duck"
     },
     {
-     "w": "golden",
-     "ar": "دهبي",
-     "en": "made of gold, or gold in colour"
+     "w": "gold",
+     "ar": "دهب",
+     "en": "a valuable yellow metal"
     },
     {
      "w": "greedy",
@@ -2102,14 +2132,19 @@ window.DATA = {
      "en": "wanting much more than you need"
     },
     {
-     "w": "fortune",
-     "ar": "ثروة",
-     "en": "a lot of money"
+     "w": "nest",
+     "ar": "عشّ",
+     "en": "the home a bird builds"
     },
     {
-     "w": "destroy",
-     "ar": "يهدم، يخرّب",
-     "en": "to ruin something completely"
+     "w": "glittering",
+     "ar": "لمّاع",
+     "en": "shining with small flashes of light"
+    },
+    {
+     "w": "greed",
+     "ar": "طمع",
+     "en": "a strong wish for more than you need"
     }
    ]
   }
@@ -2752,9 +2787,9 @@ window.DATA = {
    "story": "fox-and-crow"
   },
   {
-   "w": "sly",
-   "ar": "ماكر",
-   "en": "clever in a secret, dishonest way",
+   "w": "glossy",
+   "ar": "لامع وناعم",
+   "en": "smooth and shiny",
    "story": "fox-and-crow"
   },
   {
@@ -2782,45 +2817,51 @@ window.DATA = {
    "story": "hare-and-tortoise"
   },
   {
-   "w": "steady",
-   "ar": "ثابت ومنتظم",
-   "en": "regular and not stopping",
+   "w": "boasting",
+   "ar": "تفاخُر",
+   "en": "talking with too much pride about yourself",
    "story": "hare-and-tortoise"
   },
   {
-   "w": "paws",
-   "ar": "أقدام الحيوان",
-   "en": "the feet of an animal",
+   "w": "nap",
+   "ar": "غفوة قصيرة",
+   "en": "a short sleep",
+   "story": "hare-and-tortoise"
+  },
+  {
+   "w": "paw",
+   "ar": "كفّ الحيوان",
+   "en": "the foot of an animal",
    "story": "lion-and-mouse"
   },
   {
-   "w": "spare",
-   "ar": "يعفو عن، يسيب",
-   "en": "to let someone go without hurting them",
+   "w": "forgive",
+   "ar": "يسامح",
+   "en": "to stop being angry with someone",
    "story": "lion-and-mouse"
   },
   {
-   "w": "hunter",
-   "ar": "صيّاد",
-   "en": "a person who catches animals",
+   "w": "trap",
+   "ar": "فخّ",
+   "en": "a device that catches animals",
    "story": "lion-and-mouse"
   },
   {
-   "w": "net",
-   "ar": "شبكة",
-   "en": "knotted rope used to catch things",
+   "w": "gnawed",
+   "ar": "قرض بأسنانه",
+   "en": "bit something again and again",
    "story": "lion-and-mouse"
   },
   {
-   "w": "gnaw",
-   "ar": "يقرض بأسنانه",
-   "en": "to bite something again and again",
+   "w": "ropes",
+   "ar": "حبال",
+   "en": "thick strong cords",
    "story": "lion-and-mouse"
   },
   {
-   "w": "roar",
-   "ar": "زئير",
-   "en": "the loud cry of a lion",
+   "w": "tickled",
+   "ar": "أضحكه",
+   "en": "made someone laugh a little",
    "story": "lion-and-mouse"
   },
   {
@@ -2830,27 +2871,33 @@ window.DATA = {
    "story": "ant-and-grasshopper"
   },
   {
-   "w": "harvest",
-   "ar": "يحصد",
-   "en": "to gather the crops",
-   "story": "ant-and-grasshopper"
-  },
-  {
-   "w": "store",
-   "ar": "يخزّن",
-   "en": "to keep something for later",
-   "story": "ant-and-grasshopper"
-  },
-  {
    "w": "winter",
    "ar": "الشتا",
    "en": "the coldest season of the year",
    "story": "ant-and-grasshopper"
   },
   {
-   "w": "starving",
-   "ar": "جوعان جداً",
-   "en": "very hungry",
+   "w": "stores",
+   "ar": "مخزون",
+   "en": "supplies kept for later",
+   "story": "ant-and-grasshopper"
+  },
+  {
+   "w": "toil",
+   "ar": "كَدّ وتعب",
+   "en": "hard work",
+   "story": "ant-and-grasshopper"
+  },
+  {
+   "w": "chirping",
+   "ar": "زقزقة",
+   "en": "the short high sound an insect or bird makes",
+   "story": "ant-and-grasshopper"
+  },
+  {
+   "w": "hunger",
+   "ar": "جوع",
+   "en": "the feeling of needing food",
    "story": "ant-and-grasshopper"
   },
   {
@@ -2866,21 +2913,27 @@ window.DATA = {
    "story": "fox-and-grapes"
   },
   {
-   "w": "hungry",
-   "ar": "جعان",
-   "en": "wanting food",
+   "w": "thirst",
+   "ar": "عطش",
+   "en": "the feeling of needing to drink",
    "story": "fox-and-grapes"
   },
   {
-   "w": "reach",
-   "ar": "يوصل لـ",
-   "en": "to stretch out and touch something",
+   "w": "orchard",
+   "ar": "بستان فاكهة",
+   "en": "a garden of fruit trees",
    "story": "fox-and-grapes"
   },
   {
-   "w": "worth",
-   "ar": "يستاهل",
-   "en": "good enough to have value",
+   "w": "vine",
+   "ar": "شجرة عنب متسلقة",
+   "en": "a plant that grapes grow on",
+   "story": "fox-and-grapes"
+  },
+  {
+   "w": "despise",
+   "ar": "يحتقر",
+   "en": "to think something is worthless",
    "story": "fox-and-grapes"
   },
   {
@@ -2898,13 +2951,7 @@ window.DATA = {
   {
    "w": "blew",
    "ar": "هبّت",
-   "en": "moved air strongly (past of blow)",
-   "story": "wind-and-sun"
-  },
-  {
-   "w": "gently",
-   "ar": "بلطف",
-   "en": "in a soft, careful way",
+   "en": "moved air strongly",
    "story": "wind-and-sun"
   },
   {
@@ -2914,15 +2961,21 @@ window.DATA = {
    "story": "wind-and-sun"
   },
   {
+   "w": "disputing",
+   "ar": "يتجادلان",
+   "en": "arguing about something",
+   "story": "wind-and-sun"
+  },
+  {
+   "w": "despair",
+   "ar": "يأس",
+   "en": "the feeling of having no hope",
+   "story": "wind-and-sun"
+  },
+  {
    "w": "shadow",
    "ar": "ظل",
    "en": "the dark shape made when something blocks light",
-   "story": "dog-and-shadow"
-  },
-  {
-   "w": "stream",
-   "ar": "مجرى مية",
-   "en": "a small river",
    "story": "dog-and-shadow"
   },
   {
@@ -2932,15 +2985,27 @@ window.DATA = {
    "story": "dog-and-shadow"
   },
   {
-   "w": "greedy",
-   "ar": "طمّاع",
-   "en": "wanting more than you need",
-   "story": "dog-and-shadow"
-  },
-  {
    "w": "snap",
    "ar": "يعضّ بسرعة",
    "en": "to bite quickly",
+   "story": "dog-and-shadow"
+  },
+  {
+   "w": "brook",
+   "ar": "مجرى مية صغير",
+   "en": "a small stream",
+   "story": "dog-and-shadow"
+  },
+  {
+   "w": "substance",
+   "ar": "الجوهر، الشيء الحقيقي",
+   "en": "the real thing, not its image",
+   "story": "dog-and-shadow"
+  },
+  {
+   "w": "grasp",
+   "ar": "يقبض على",
+   "en": "to try to take hold of something",
    "story": "dog-and-shadow"
   },
   {
@@ -2950,21 +3015,21 @@ window.DATA = {
    "story": "crow-and-pitcher"
   },
   {
-   "w": "pebbles",
-   "ar": "حصى صغير",
-   "en": "small stones",
+   "w": "pebble",
+   "ar": "حصاة صغيرة",
+   "en": "a small stone",
    "story": "crow-and-pitcher"
   },
   {
-   "w": "thirsty",
-   "ar": "عطشان",
-   "en": "wanting to drink",
+   "w": "quench",
+   "ar": "يروي العطش",
+   "en": "to drink until you are not thirsty",
    "story": "crow-and-pitcher"
   },
   {
-   "w": "rose",
-   "ar": "طلع لفوق",
-   "en": "went up (past of rise)",
+   "w": "mount",
+   "ar": "يرتفع",
+   "en": "to rise up",
    "story": "crow-and-pitcher"
   },
   {
@@ -2986,21 +3051,21 @@ window.DATA = {
    "story": "belling-the-cat"
   },
   {
-   "w": "creep",
-   "ar": "يتسلّل",
-   "en": "to move slowly and quietly",
+   "w": "sly",
+   "ar": "ماكر",
+   "en": "clever in a secret, dishonest way",
    "story": "belling-the-cat"
   },
   {
-   "w": "volunteer",
-   "ar": "يتطوّع",
-   "en": "to offer to do something",
+   "w": "treacherous",
+   "ar": "غدّار",
+   "en": "dangerous while seeming safe",
    "story": "belling-the-cat"
   },
   {
-   "w": "sensible",
-   "ar": "معقول",
-   "en": "showing good judgment",
+   "w": "proposal",
+   "ar": "اقتراح",
+   "en": "a plan offered for others to accept",
    "story": "belling-the-cat"
   },
   {
@@ -3010,21 +3075,33 @@ window.DATA = {
    "story": "goose-golden-eggs"
   },
   {
-   "w": "golden",
-   "ar": "دهبي",
-   "en": "made of gold, or gold in colour",
+   "w": "gold",
+   "ar": "دهب",
+   "en": "a valuable yellow metal",
    "story": "goose-golden-eggs"
   },
   {
-   "w": "fortune",
-   "ar": "ثروة",
-   "en": "a lot of money",
+   "w": "greedy",
+   "ar": "طمّاع",
+   "en": "wanting much more than you need",
    "story": "goose-golden-eggs"
   },
   {
-   "w": "destroy",
-   "ar": "يهدم، يخرّب",
-   "en": "to ruin something completely",
+   "w": "nest",
+   "ar": "عشّ",
+   "en": "the home a bird builds",
+   "story": "goose-golden-eggs"
+  },
+  {
+   "w": "glittering",
+   "ar": "لمّاع",
+   "en": "shining with small flashes of light",
+   "story": "goose-golden-eggs"
+  },
+  {
+   "w": "greed",
+   "ar": "طمع",
+   "en": "a strong wish for more than you need",
    "story": "goose-golden-eggs"
   }
  ],
